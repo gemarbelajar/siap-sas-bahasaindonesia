@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#23305e">
+<title>Siap SAS Bahasa Indonesia · Kelas 6</title>
+<style>
+:root{--ink:#23305e;--ink2:#4a5687;--paper:#fbf6ec;--card:#fff;--line:#e6dcc8;--acc:#f08a24;--acc2:#ffe3c4;--ok:#1f9d63;--okb:#e3f6ec;--no:#d64545;--nob:#fde8e8;--sh:0 3px 0 #e0d4bc}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.5}
+body{background-image:linear-gradient(#efe6d3 1px,transparent 1px);background-size:100% 32px}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 110px}
+h1,h2,h3{margin:.2em 0;line-height:1.25}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.btn{display:block;width:100%;padding:14px 16px;border-radius:14px;background:var(--ink);color:#fff;font-weight:700;font-size:18px;box-shadow:0 4px 0 #141c3d;margin-top:12px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #141c3d}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+.btn.acc{background:var(--acc);box-shadow:0 4px 0 #b95f0d}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:var(--sh)}
+.hero{text-align:center;padding:18px 8px 4px}
+.hero .logo{font-size:46px}
+.hero h1{font-size:26px}
+.hero p{margin:4px 0;color:var(--ink2)}
+.tag{display:inline-block;background:var(--acc2);color:#8a4a0b;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#fff;border:2px solid var(--ink);border-radius:99px;padding:8px 14px;font-weight:700;box-shadow:0 3px 0 var(--ink)}
+.chip small{font-weight:400;color:var(--ink2)}
+input[type=text]{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input[type=text]:focus{outline:none;border-color:var(--acc)}
+.seg{display:flex;gap:8px;margin-top:8px}
+.seg button{flex:1;padding:10px;border:2px solid var(--line);border-radius:12px;background:#fff;font-weight:700}
+.seg button.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.alur{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;font-size:12.5px;line-height:1.25}
+.alur div{background:#fff;border:2px dashed var(--line);border-radius:12px;padding:8px 4px}
+.alur b{display:block;font-size:22px}
+.bab{display:flex;gap:12px;align-items:center}
+.bab .ik{font-size:34px;width:52px;height:52px;display:grid;place-items:center;background:var(--acc2);border-radius:14px;flex:none}
+.bab .tx{flex:1}
+.bab .tx small{color:var(--ink2)}
+.bar{height:10px;background:#efe7d7;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),#f6b35f);border-radius:99px;transition:width .4s}
+.done .bar i{background:var(--ok)}
+.star{color:#f3b51b;letter-spacing:1px}
+.muted{color:var(--ink2);font-size:14px}
+.top{display:flex;align-items:center;gap:10px;position:sticky;top:0;background:var(--paper);padding:10px 0;z-index:5}
+.top .x{font-size:22px;width:40px;height:40px;border-radius:12px;background:#fff;border:2px solid var(--line)}
+.top .bar{flex:1;height:14px;margin:0}
+.top .cnt{font-weight:800;font-size:14px;min-width:54px;text-align:right}
+.passage{background:#fffdf7;border:2px solid var(--line);border-left:6px solid var(--acc);border-radius:14px;padding:12px 14px;margin:8px 0 12px;font-size:16px}
+.passage h4{margin:0 0 6px;text-align:center}
+.passage p{margin:0 0 8px;text-indent:1.4em;text-align:left}
+.passage table{border-collapse:collapse;width:100%;font-size:15px;margin-bottom:6px}
+.passage td{padding:2px 4px;vertical-align:top}
+.passage td:first-child{white-space:nowrap;width:1%}
+.ptog{font-size:14px;font-weight:700;color:var(--acc);padding:4px 0}
+.sign{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:15px}
+.sign div{flex:1}
+.q{font-size:18px;font-weight:600;margin:6px 0 12px}
+.kutip{background:#f4efe3;border-radius:10px;padding:8px 12px;margin:8px 0;font-weight:500}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px;margin:8px 0;box-shadow:var(--sh);font-size:16.5px}
+.opt .l{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#f1ebdd;font-weight:800}
+.opt.sel{border-color:var(--ink);background:#eef0fa}
+.opt.sel .l{background:var(--ink);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--okb)}
+.opt.right .l{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--no);background:var(--nob)}
+.opt.wrong .l{background:var(--no);color:#fff}
+.bsrow{display:flex;gap:10px}
+.bsrow button{flex:1;padding:16px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:18px;box-shadow:var(--sh)}
+.bsrow button.sel{border-color:var(--ink);background:#eef0fa}
+.bsrow button.right{border-color:var(--ok);background:var(--okb)}
+.bsrow button.wrong{border-color:var(--no);background:var(--nob)}
+.hint{font-size:14px;color:var(--ink2);margin:-4px 0 8px}
+.slot{min-height:96px;background:#fff;border:2px dashed var(--ink2);border-radius:14px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.slot:empty::before{content:"Ketuk potongan kalimat di bawah sesuai urutan";color:#9aa0b8;font-size:14px}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tile{background:var(--acc2);border:2px solid #f0b36f;border-radius:12px;padding:8px 12px;font-size:16px;font-weight:600;box-shadow:0 3px 0 #e39a49;text-align:left}
+.slot .tile{background:#eef0fa;border-color:var(--ink2);box-shadow:0 3px 0 var(--ink2)}
+.slot.right{border-color:var(--ok);background:var(--okb)}
+.slot.wrong{border-color:var(--no);background:var(--nob)}
+.kui{position:relative;background:#fff;padding:18px 16px 14px;border-radius:6px;margin:8px 0;
+  box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink),0 0 0 6px #fff,0 0 0 7px var(--ink2)}
+.kui::before{content:"";position:absolute;inset:6px;border:1px dashed #c9c2ae;border-radius:4px;pointer-events:none}
+.kui h4{margin:0 0 8px;text-align:center;letter-spacing:4px}
+.kf{display:flex;align-items:center;gap:6px;margin:6px 0;font-size:15px;position:relative}
+.kf label{white-space:nowrap;min-width:118px}
+.kf input{flex:1;border:0;border-bottom:2px solid var(--ink);border-radius:0;padding:6px 2px;font:inherit;background:transparent;min-width:0;color:var(--ink)}
+.kf input:focus{outline:none;border-bottom-color:var(--acc)}
+.kf.band{flex-wrap:wrap}.kf.band label{flex-basis:100%}.kf.band input{margin-left:8px;background:repeating-linear-gradient(-55deg,#fff 0 7px,#f3f0e8 7px 9px);border:2px solid var(--ink);border-radius:4px;padding:6px 8px;transform:skewX(-12deg)}
+.kf .mk{width:22px;text-align:center;font-weight:900}
+.kf.ok input{border-color:var(--ok);background:var(--okb)}
+.kf.no input{border-color:var(--no);background:var(--nob)}
+.kfoot{display:flex;gap:12px;align-items:flex-end;margin-top:10px;flex-wrap:wrap}
+.kfoot .rp{flex:1 1 150px}
+.kfoot .ttd{flex:1 1 190px;text-align:center;font-size:15px}
+.kfoot .ttd .kf label{min-width:0}
+.pad{position:relative;display:block;width:100%;height:84px;border:2px dashed #b9b1a0;border-radius:10px;margin:4px 0;background:#fffdf7;cursor:pointer}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%}
+.pad span{position:absolute;inset:0;display:grid;place-items:center;color:var(--acc);font-weight:700;font-size:14px;pointer-events:none;padding:4px}
+.pad.ok{border-color:var(--ok);border-style:solid;background:var(--okb)}
+.pad.no{border-color:var(--no);border-style:solid;background:var(--nob)}
+.padclr{font-size:12px;color:var(--ink2);text-decoration:underline}
+.nmrow{display:flex;align-items:center;gap:2px}
+.nmrow input{flex:1;text-align:center;border:0;border-bottom:2px solid var(--ink);font:inherit;padding:4px;background:transparent;min-width:0;color:var(--ink)}
+.nmrow.ok input{border-color:var(--ok);background:var(--okb)}.nmrow.no input{border-color:var(--no);background:var(--nob)}
+.tulis textarea{width:100%;min-height:120px;font:inherit;font-size:17px;padding:12px;border:2px solid var(--ink2);border-radius:14px;background:#fff;color:var(--ink);resize:vertical}
+.tulis textarea:focus{outline:none;border-color:var(--acc)}
+.frame{background:#eef0fa;border-radius:12px;padding:8px 12px;margin:0 0 8px;font-size:15px}
+.cklist{margin:8px 0 0;padding:0;list-style:none}
+.cklist li{padding:6px 10px;border-radius:10px;margin:4px 0;font-size:15.5px}
+.cklist li.y{background:var(--okb)}.cklist li.n{background:var(--nob)}
+.model{background:#fff7ec;border:2px solid #f6c48a;border-radius:12px;padding:10px 12px;margin-top:8px}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;transform:translateY(110%);transition:transform .25s ease;visibility:hidden}
+.sheet.show{transform:none;visibility:visible}
+.sheet .in{max-width:640px;margin:0 auto;background:#fff;border-radius:22px 22px 0 0;padding:16px 16px 96px;box-shadow:0 -6px 24px rgba(0,0,0,.15);border-top:5px solid var(--ok);max-height:72vh;overflow:auto}
+.sheet.bad .in{border-top-color:var(--no)}
+.sheet h3{color:var(--ok)}
+.sheet.bad h3{color:var(--no)}
+.sheet .why{background:#f7f3ea;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:16px}
+.sheet .twin{font-size:14px;color:var(--ink2);margin-top:8px}
+.modal{position:fixed;inset:0;background:rgba(20,28,61,.5);display:none;place-items:center;z-index:30;padding:20px}
+.modal.show{display:grid}
+.modal .in{background:#fff;border-radius:18px;padding:18px;max-width:420px;width:100%}
+.big{font-size:56px;text-align:center}
+.score{font-size:46px;font-weight:900;text-align:center;color:var(--ok)}
+.next{background:#fff7ec;border:2px solid #f6c48a;border-radius:14px;padding:12px;margin-top:12px}
+.mcard h3{font-size:17px;color:var(--acc)}
+.mcard p{margin:4px 0 0}
+.jurus{background:var(--ink);color:#fff;border-radius:16px;padding:14px;margin:12px 0}
+.jurus b{color:#ffd59e}
+footer{text-align:center;color:var(--ink2);font-size:13px;margin-top:28px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.03)}100%{transform:none}}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
+<div class="modal" id="modal"><div class="in" id="modalIn"></div></div>
+<div class="confetti" id="conf"></div>
+<script>
+// Bank soal "Siap SAS Bahasa Indonesia" kelas VI (versi 2: tanpa soal kembar SAS)
+// PG -> o[0] benar; PGK -> o[0], o[1] benar; BS -> a: 'B'|'S'; susun -> tiles urut benar (+extra pengecoh)
+// tulis -> checks (kata kunci); kui -> kuitansi. Opsi diacak saat tampil.
+
+const PASSAGES = {
+  banksampah: { title: 'Bank Sampah di Kampung Kami', paras: [
+    'Sampah rumah tangga menjadi masalah yang besar di banyak kampung. Jika dibuang sembarangan, sampah dapat menyumbat selokan dan menimbulkan bau tidak sedap. Selain itu, tumpukan sampah menjadi sarang nyamuk dan lalat.',
+    'Untuk mengatasi masalah itu, warga mendirikan bank sampah. Warga memilah sampah plastik, kertas, dan botol, lalu menyetorkannya ke bank sampah. Setiap setoran ditimbang dan dicatat sehingga warga memperoleh tabungan.',
+    'Bank sampah dikelola oleh pengurus secara sukarela. Jika kegiatan ini dilakukan secara rutin, lingkungan kampung akan menjadi bersih, sehat, dan nyaman untuk ditinggali.'] },
+  penyu: { title: 'Laporan Hasil Pengamatan', rows: [
+    ['Nama kegiatan', '(A) ....'], ['Lokasi', 'Pantai Pangumbahan, Sukabumi, Jawa Barat'], ['Waktu', 'Sabtu, 7 Maret 2026'], ['Objek', 'penyu hijau']], paras: [
+    'Pantai Pangumbahan merupakan tempat penyu hijau bertelur. Penyu hijau termasuk satwa yang dilindungi karena jumlahnya terus menurun. Telur penyu sering diambil orang, sedangkan tukik, yaitu anak penyu, banyak dimangsa hewan lain.',
+    'Di tempat penangkaran, petugas memindahkan telur penyu ke sarang buatan yang aman. Setelah menetas, tukik dilepaskan ke laut agar dapat hidup di habitat aslinya.'] },
+  mangrove: { title: 'Laporan Hasil Pengamatan', rows: [
+    ['Nama kegiatan', '(A) ....'], ['Lokasi', 'Taman Wisata Alam Angke Kapuk, Jakarta Utara'], ['Waktu', 'Sabtu, 14 Maret 2026'], ['Objek', 'hutan mangrove']], paras: [
+    'Hutan mangrove tumbuh di pantai yang berlumpur. Akar mangrove yang kuat menahan ombak sehingga pantai tidak mudah terkikis.',
+    'Di kawasan ini, petugas dan relawan menanam bibit mangrove setiap bulan. Hutan mangrove juga menjadi habitat burung, kepiting, dan ikan kecil. Oleh karena itu, hutan mangrove perlu dijaga bersama.'] },
+  sampah: { title: 'Sampah Plastik di Laut', paras: [
+    'Sampah plastik yang dibuang ke laut dapat mencemari air dan membahayakan hewan-hewan laut. Banyak ikan dan penyu yang tidak sengaja memakan sampah plastik karena mengira itu makanan. Akibatnya, hewan-hewan tersebut bisa sakit, bahkan mati. Oleh karena itu, kita perlu mengurangi penggunaan plastik dan membuang sampah pada tempatnya agar laut tetap bersih.'] },
+  sepeda: { title: 'Bersepeda ke Sekolah', paras: [
+    'Bersepeda ke sekolah memiliki banyak manfaat. Tubuh menjadi lebih sehat karena kita bergerak setiap hari. Uang jajan juga lebih hemat karena tidak perlu membayar ongkos. Selain itu, udara tidak tercemar oleh asap kendaraan.'] },
+  membaca: { title: 'Membaca Setiap Hari', paras: [
+    'Membaca buku setiap hari membawa banyak kebaikan. Pengetahuan kita bertambah luas. Kosakata kita juga menjadi lebih banyak. Selain itu, kita terlatih untuk berpikir dan berkonsentrasi lebih lama.'] },
+  toba: { title: 'Legenda Danau Toba', paras: [
+    'Di Sumatera Utara ada sebuah legenda tentang asal-usul Danau Toba. Dahulu, seorang petani bernama Toba menangkap seekor ikan besar. Ikan itu berubah menjadi perempuan cantik. Perempuan itu mau menikah dengan Toba asalkan Toba berjanji tidak akan menyebut asal-usulnya.',
+    'Mereka dikaruniai seorang anak bernama Samosir. Suatu hari, Toba marah dan menyebut Samosir sebagai anak ikan. Seketika, hujan deras turun dan air memancar dari tanah. Tempat itu berubah menjadi danau yang kini disebut Danau Toba, sedangkan pulau di tengahnya dinamai Pulau Samosir.'] },
+  batu: { title: 'Legenda Batu Menangis', paras: [
+    'Di Kalimantan Barat dikenal sebuah legenda bernama Batu Menangis. Dahulu, ada seorang gadis cantik yang tinggal bersama ibunya yang miskin. Gadis itu malas bekerja dan malu mengakui ibunya.',
+    'Suatu hari, mereka pergi ke pasar. Ketika orang-orang bertanya, gadis itu berkata bahwa perempuan tua di belakangnya adalah pembantunya. Sang ibu sangat sedih lalu berdoa. Perlahan-lahan, tubuh gadis itu berubah menjadi batu, sementara air matanya terus mengalir.'] },
+  doni: { title: 'Doni di Lomba Lari', paras: [
+    'Doni bersiap mengikuti lomba lari. Jantungnya berdebar seperti genderang perang. Ia menarik napas panjang. Pelatih adalah kompas bagi Doni. Beliau selalu memberi arah dengan sabar. Saat peluit berbunyi, Doni berlari dengan sekuat tenaga. Penonton di tepi lapangan bersorak dengan sangat gembira.'] },
+  petir: { title: 'Bagaimana Petir Terjadi?', paras: [
+    'Saat hujan lebat, kita sering melihat kilatan cahaya di langit, lalu mendengar suara menggelegar. Peristiwa ini disebut petir.',
+    'Petir terjadi di dalam awan hujan yang besar dan tinggi. Di dalam awan itu, butiran es dan air saling bergesekan sehingga muncul muatan listrik. Ketika muatan listrik sudah sangat besar, terjadilah loncatan listrik yang terlihat sebagai kilat.',
+    'Loncatan listrik itu memanaskan udara di sekitarnya dengan sangat cepat. Udara yang panas memuai secara tiba-tiba dan menimbulkan bunyi keras yang disebut guntur. Kita melihat kilat lebih dahulu karena cahaya bergerak jauh lebih cepat daripada bunyi.',
+    'Jadi, petir merupakan loncatan listrik di awan yang menghasilkan kilat dan guntur.'] },
+  embun: { title: 'Bagaimana Embun Terbentuk?', paras: [
+    'Pada pagi hari, kita sering melihat titik-titik air pada daun dan rumput. Titik-titik air itu disebut embun. Embun dapat muncul walaupun pada malam sebelumnya tidak turun hujan.',
+    'Embun terbentuk dari uap air di udara. Pada malam hari, permukaan daun dan rumput menjadi dingin. Uap air yang menyentuh permukaan yang dingin itu berubah menjadi titik-titik air.',
+    'Embun paling mudah terbentuk pada malam yang cerah dan tidak berangin. Saat matahari terbit dan udara menghangat, embun perlahan menguap kembali ke udara.',
+    'Dengan demikian, embun merupakan hasil perubahan uap air menjadi titik air pada permukaan benda yang dingin.'] },
+  ekskul: { title: 'Formulir Pendaftaran Ekstrakurikuler', form: [
+    ['Kode pendaftaran*)', '....................'], ['Nama lengkap', 'Bagas Saputra'], ['Kelas', 'VI A'],
+    ['Pilihan ekstrakurikuler', 'Pramuka'], ['Alamat', 'Jalan Melati Nomor 12, Jakarta Barat'],
+    ['Nomor telepon orang tua', '....................']],
+    sign: [['Mengetahui orang tua/wali,', '<i>Rudi</i>', '(Rudi Saputra)'], ['Jakarta, 20 Juli 2026<br>Pendaftar,', '<i>Bagas</i>', '(Bagas Saputra)']],
+    note: '*) Diisi oleh pembina ekstrakurikuler.' },
+  pinjam: { title: 'Formulir Peminjaman Buku Perpustakaan', form: [
+    ['Nama peminjam', 'Raka Pratama'], ['Kelas', 'VI A'], ['Judul buku', 'Ensiklopedia Hewan Nusantara'],
+    ['Tanggal pinjam', '2 November 2026'], ['Tanggal kembali', '9 November 2026'], ['Paraf petugas*)', '..............']],
+    note: '*) Diisi oleh petugas perpustakaan.' },
+};
+
+const BAB = [
+  { id: 1, nama: 'Bab 1', judul: 'Laporan & Wawancara', ikon: '🔍',
+    materi: [
+      ['Laporan hasil pengamatan', 'Berisi <b>fakta</b> yang dilihat langsung. Judul atau nama kegiatan harus <b>menggambarkan isi</b> laporan, yaitu objek dan tempatnya.'],
+      ['Kalimat objektif', 'Sesuai fakta dan <b>tidak dipengaruhi pendapat pribadi</b>. Contoh: “Penyu bertelur di pantai.” Kalimat “Menurut saya, penyu itu lucu” termasuk kalimat subjektif (pendapat).'],
+      ['Simpulan', 'Ringkasan isi teks. Simpulan <b>tidak boleh</b> memuat informasi baru yang tidak ada di dalam teks.'],
+      ['Makna kata, sinonim, antonim', 'Sinonim = persamaan kata (<i>memilah</i> = memisahkan). Antonim = lawan kata (<i>bersih</i> &gt;&lt; kotor). Cari maknanya dari kalimat di sekitarnya.'],
+      ['Ide pokok', 'Inti sebuah paragraf. Kalimat-kalimat lain (kalimat penjelas) menjelaskan ide pokok. Tanyakan: “Paragraf ini membicarakan apa?”'],
+      ['Wawancara & teks perbandingan', 'Narasumber dipilih karena <b>menguasai topik</b>. Pertanyaan disiapkan lebih dulu, diajukan dengan <b>sopan</b>, dan tidak keluar dari topik. Teks perbandingan membandingkan dua hal: apa yang <b>sama</b> dan apa yang <b>berbeda</b>.'],
+    ] },
+  { id: 2, nama: 'Bab 2', judul: 'Legenda, Sejarah & Majas', ikon: '🏯',
+    materi: [
+      ['Legenda', 'Cerita rakyat tentang <b>asal-usul</b> suatu tempat atau benda. Di dalamnya ada <b>mitos</b> (dipercaya, tetapi belum terbukti) dan <b>fakta</b> (dapat dibuktikan, misalnya nama tempat yang benar-benar ada).'],
+      ['Amanat', 'Pesan dari cerita. Amanat disimpulkan dari <b>sikap dan tindakan tokoh</b>: tiru yang baik, hindari yang buruk.'],
+      ['Teks narasi sejarah', 'Menceritakan peristiwa nyata pada masa lalu secara <b>urut waktu</b>. Di dalamnya ada <b>tokoh yang terlibat</b> serta <b>waktu dan tempat peristiwa</b>.'],
+      ['Majas metafora', 'Membandingkan <b>langsung</b> tanpa kata pembanding. Contoh: “Buku <b>adalah</b> jendela dunia.” Maknanya kias, bukan arti sebenarnya.'],
+      ['Majas simile', 'Membandingkan dengan kata <b>seperti, bagaikan, laksana</b>. Contoh: “Larinya cepat <b>bagaikan</b> kilat.”'],
+      ['Menjelaskan makna metafora', 'Pola jawaban: <b>“… berarti … (makna), karena … (sifat benda pembandingnya).”</b> Contoh: “Kompas berarti pelatih memberi arah, karena kompas adalah alat penunjuk arah.”'],
+    ] },
+  { id: 3, nama: 'Bab 3', judul: 'Eksplanasi & Kalimat Efektif', ikon: '⚡',
+    materi: [
+      ['Teks eksplanasi ilmiah', 'Menjelaskan <b>proses terjadinya</b> peristiwa alam berdasarkan <b>fakta</b>.'],
+      ['Struktur eksplanasi', '<b>Pernyataan umum</b> (paragraf awal: gambaran umum) → <b>deretan penjelas</b> (proses, sebab-akibat) → <b>simpulan</b> (paragraf akhir).'],
+      ['Kalimat efektif', 'Punya <b>subjek dan predikat</b>, <b>hemat kata</b>, dan mudah dipahami. ✗ “Nenek <s>dia</s> menyiram bunga.” ✗ “banyak <s>sekali</s> … <s>semua</s>” ✗ “para murid<s>-murid</s>”'],
+      ['Kata baku', '✓ aktivitas ✗ aktifitas · ✓ apotek ✗ apotik · ✓ risiko ✗ resiko · ✓ teknologi ✗ tehnologi · ✓ zaman ✗ jaman'],
+      ['Memperbaiki kalimat', 'Tiga langkah: <b>1)</b> cari kata tidak baku lalu ganti, <b>2)</b> buang kata berlebihan, <b>3)</b> baca ulang: isi kalimat tidak boleh berubah.'],
+    ] },
+  { id: 4, nama: 'Bab 4', judul: 'Formulir, Kuitansi & Eksposisi', ikon: '🧾',
+    materi: [
+      ['Formulir', 'Lembar isian untuk mendaftar atau meminjam. Judulnya menunjukkan <b>tujuan</b>. Bagian bertanda *) diisi <b>petugas</b>. Periksa bagian yang masih kosong.'],
+      ['Kuitansi', '<b>Bukti pembayaran</b> atau penerimaan uang. Isinya: nomor, telah terima dari (yang membayar), uang sejumlah (ditulis dengan <b>huruf</b>), untuk pembayaran, Rp (angka), lalu di <b>pojok kanan bawah</b>: tempat dan tanggal, tanda tangan, dan nama <b>penerima</b>.'],
+      ['Menulis jumlah uang dengan huruf', 'Rp308.750,00 → <b>tiga ratus delapan ribu tujuh ratus lima puluh rupiah</b>. Baca per kelompok: 308 ribu, lalu 750. Ingat: <b>seratus</b>, <b>seribu</b>, bukan “satu ratus”.'],
+      ['Daftar riwayat hidup', 'Bagian: data pribadi (nama, tempat dan tanggal lahir, alamat), pendidikan, keluarga (nama ayah dan ibu), dan prestasi (juara lomba).'],
+      ['Teks eksposisi', 'Memaparkan <b>informasi</b> tentang suatu topik berdasarkan <b>fakta</b>, misalnya “Pentingnya Menabung Sejak Dini”.'],
+      ['Kalimat majemuk bertingkat', 'Ada induk kalimat dan anak kalimat yang dihubungkan <b>meskipun, karena, agar, ketika, sehingga</b>. Contoh: “Kami tetap bermain <b>meskipun</b> lelah.”'],
+    ] },
+];
+
+const ITEMS = [
+// ======================= BAB 1 =======================
+{ id: '1a', bab: 1, comp: 'b1-konteks', t: 'pg', p: 'banksampah', q: 'Makna kata <i>sukarela</i> pada paragraf ketiga adalah ....',
+  o: ['dengan kemauan sendiri', 'dengan perintah atasan', 'dengan imbalan uang', 'dengan rasa terpaksa'],
+  w: '<i>Sukarela</i> artinya dengan kemauan sendiri, tidak dipaksa dan tidak meminta bayaran.' },
+{ id: '1a2', bab: 1, comp: 'b1-konteks', t: 'pg', p: 'mangrove', q: 'Makna kata <i>relawan</i> pada paragraf kedua adalah ....',
+  o: ['orang yang membantu dengan sukarela', 'petugas yang digaji oleh pemerintah', 'wisatawan yang datang dari luar negeri', 'nelayan yang mencari ikan di laut'],
+  w: '<i>Relawan</i> adalah orang yang membantu dengan sukarela, tanpa meminta bayaran.' },
+{ id: '1b', bab: 1, comp: 'b1-simpulan', t: 'pg', p: 'banksampah', q: 'Simpulan yang tepat berdasarkan teks tersebut adalah ....',
+  o: ['Bank sampah membantu kampung menjadi bersih.', 'Sampah rumah tangga tidak menimbulkan masalah.', 'Bank sampah hanya menerima sampah sisa makanan.', 'Warga harus membayar mahal untuk menabung sampah.'],
+  w: 'Teks menjelaskan masalah sampah, lalu solusinya: bank sampah yang rutin membuat kampung bersih, sehat, dan nyaman.' },
+{ id: '1b2', bab: 1, comp: 'b1-simpulan', t: 'pg', p: 'mangrove', q: 'Simpulan yang tepat berdasarkan laporan tersebut adalah ....',
+  o: ['Hutan mangrove penting bagi pantai dan hewan.', 'Hutan mangrove hanya tumbuh di pegunungan.', 'Bibit mangrove ditanam setahun sekali saja.', 'Pantai berlumpur tidak memerlukan hutan mangrove.'],
+  w: 'Mangrove menahan ombak (melindungi pantai) dan menjadi habitat hewan. Simpulan merangkum isi itu tanpa informasi baru.' },
+{ id: '1c', bab: 1, comp: 'b1-sinonim', t: 'pg', p: 'banksampah', q: 'Sinonim kata <i>memilah</i> pada paragraf kedua adalah ....',
+  o: ['memisahkan', 'mencampur', 'membuang', 'menghancurkan'], w: 'Sinonim = persamaan kata. <i>Memilah</i> sama artinya dengan <b>memisahkan</b> sesuai jenisnya.' },
+{ id: '1c2', bab: 1, comp: 'b1-sinonim', t: 'pg', p: 'penyu', q: 'Sinonim kata <i>menurun</i> pada paragraf pertama adalah ....',
+  o: ['berkurang', 'bertambah', 'berpindah', 'bertelur'], w: '<i>Menurun</i> sama artinya dengan <b>berkurang</b>. <i>Bertambah</i> justru lawan katanya.' },
+{ id: '1d', bab: 1, comp: 'b1-antonim', t: 'pg', p: 'banksampah', q: 'Antonim kata <i>bersih</i> pada paragraf ketiga adalah ....',
+  o: ['kotor', 'rapi', 'sehat', 'indah'], w: 'Antonim = lawan kata. Lawan kata <i>bersih</i> adalah <b>kotor</b>.' },
+{ id: '1d2', bab: 1, comp: 'b1-antonim', t: 'pg', p: 'penyu', q: 'Antonim kata <i>aman</i> pada paragraf kedua adalah ....',
+  o: ['berbahaya', 'tenang', 'nyaman', 'terlindungi'], w: 'Lawan kata <i>aman</i> adalah <b>berbahaya</b>. <i>Tenang</i> dan <i>terlindungi</i> justru mirip artinya.' },
+{ id: '1e', bab: 1, comp: 'b1-info', t: 'pg', p: 'penyu', q: 'Informasi yang sesuai dengan isi laporan tersebut adalah ....',
+  o: ['Telur penyu dipindahkan ke sarang buatan.', 'Penyu hijau bertelur di pegunungan Sukabumi.', 'Jumlah penyu hijau terus bertambah setiap tahun.', 'Tukik dipelihara selamanya di dalam kolam.'],
+  w: 'Paragraf kedua: petugas memindahkan telur penyu ke sarang buatan yang aman.' },
+{ id: '1e2', bab: 1, comp: 'b1-info', t: 'pg', p: 'mangrove', q: 'Informasi yang sesuai dengan isi laporan tersebut adalah ....',
+  o: ['Akar mangrove menahan ombak di pantai.', 'Mangrove tumbuh di tanah yang kering dan berbatu.', 'Bibit mangrove hanya ditanam oleh wisatawan asing.', 'Hutan mangrove tidak dihuni hewan apa pun.'],
+  w: 'Paragraf pertama: akar mangrove yang kuat menahan ombak sehingga pantai tidak mudah terkikis.' },
+{ id: '1f', bab: 1, comp: 'b1-judul', t: 'pg', p: 'penyu', q: 'Nama kegiatan yang tepat untuk bagian (A) adalah ....',
+  o: ['Pengamatan Penangkaran Penyu di Pangumbahan', 'Pengamatan Ikan Hias di Akuarium Kota Bandung', 'Perjalanan Wisata Kuliner di Kota Sukabumi', 'Pengamatan Burung Camar di Pelabuhan Jakarta'],
+  w: 'Nama kegiatan harus menggambarkan isi: objeknya penyu, tempatnya penangkaran di Pantai Pangumbahan.' },
+{ id: '1f2', bab: 1, comp: 'b1-judul', t: 'pg', p: 'mangrove', q: 'Nama kegiatan yang tepat untuk bagian (A) adalah ....',
+  o: ['Pengamatan Hutan Mangrove di Angke Kapuk', 'Pengamatan Burung Hias di Kebun Binatang', 'Perjalanan Wisata Belanja ke Jakarta Utara', 'Pengamatan Gunung Berapi di Pulau Jawa'],
+  w: 'Objeknya hutan mangrove dan lokasinya Angke Kapuk, jadi nama kegiatan harus memuat keduanya.' },
+{ id: '1g', bab: 1, comp: 'b1-makna', t: 'pg', p: 'penyu', q: 'Makna kata <i>dilindungi</i> pada paragraf pertama adalah ....',
+  o: ['dijaga agar tidak punah', 'diburu untuk dijual mahal', 'dibiarkan hidup liar', 'dipelihara di rumah'],
+  w: 'Satwa <i>dilindungi</i> berarti dijaga oleh hukum agar tidak punah. Karena itu telurnya tidak boleh diambil.' },
+{ id: '1g2', bab: 1, comp: 'b1-makna', t: 'pg', p: 'banksampah', q: 'Makna kata <i>menyumbat</i> pada paragraf pertama adalah ....',
+  o: ['menutup aliran', 'membersihkan air', 'memperlebar jalan', 'mengeringkan tanah'],
+  w: 'Sampah <i>menyumbat</i> selokan berarti menutup aliran air sehingga air tidak bisa mengalir.' },
+{ id: '1h', bab: 1, comp: 'b1-objektif', t: 'pgk', q: 'Dua kalimat berikut yang termasuk kalimat objektif adalah ....',
+  o: ['Penyu hijau bertelur di Pantai Pangumbahan.', 'Petugas memindahkan telur ke sarang buatan.', 'Menurut saya, tukik adalah hewan paling lucu.', 'Pantai itu sangat indah dan menyenangkan sekali.'],
+  w: 'Kalimat objektif berisi fakta yang bisa dibuktikan. “Menurut saya”, “paling lucu”, dan “sangat indah” adalah pendapat (subjektif).' },
+{ id: '1h2', bab: 1, comp: 'b1-objektif', t: 'pgk', q: 'Dua kalimat berikut yang termasuk kalimat objektif adalah ....',
+  o: ['Bank sampah dibuka setiap hari Minggu.', 'Setiap setoran sampah ditimbang petugas.', 'Bank sampah itu pasti yang terbaik di kota.', 'Menurut saya, memilah sampah itu membosankan.'],
+  w: 'Kalimat objektif sesuai fakta dan tidak dipengaruhi pendapat pribadi. “Pasti yang terbaik” dan “menurut saya” adalah pendapat.' },
+{ id: '1i', bab: 1, comp: 'b1-bs-wawancara', t: 'bs', q: 'Sebelum wawancara, pewawancara sebaiknya menyiapkan daftar pertanyaan.', a: 'B',
+  w: 'Benar. Daftar pertanyaan membuat wawancara terarah dan sesuai topik.' },
+{ id: '1i2', bab: 1, comp: 'b1-bs-wawancara', t: 'bs', q: 'Pewawancara boleh menanyakan hal pribadi yang tidak berhubungan dengan topik.', a: 'S',
+  w: 'Salah. Pertanyaan harus sesuai topik dan menghormati narasumber.' },
+{ id: '1j', bab: 1, comp: 'b1-bs-banding', t: 'bs', q: 'Teks yang membandingkan sepeda dan sepeda motor termasuk teks perbandingan.', a: 'B',
+  w: 'Benar. Teks itu membahas dua objek beserta persamaan dan perbedaannya.' },
+{ id: '1j2', bab: 1, comp: 'b1-bs-banding', t: 'bs', q: 'Teks perbandingan hanya membahas satu objek saja.', a: 'S',
+  w: 'Salah. Teks perbandingan membahas dua objek atau lebih.' },
+{ id: '1k', bab: 1, comp: 'b1-bs-narsum', t: 'bs', q: 'Dokter gigi adalah narasumber yang tepat untuk wawancara tentang kesehatan gigi.', a: 'B',
+  w: 'Benar. Narasumber dipilih karena menguasai topik, dan dokter gigi paham tentang kesehatan gigi.' },
+{ id: '1k2', bab: 1, comp: 'b1-bs-narsum', t: 'bs', q: 'Narasumber cukup dipilih dari teman yang paling akrab, walaupun tidak memahami topik.', a: 'S',
+  w: 'Salah. Narasumber harus memahami topik wawancara.' },
+{ id: '1l', bab: 1, comp: 'b1-susun', t: 'susun', p: 'sampah', q: 'Apa ide pokok paragraf tersebut? Jelaskan alasanmu! Susunlah potongan kalimat menjadi jawaban yang benar.',
+  tiles: ['Ide pokoknya adalah', 'sampah plastik di laut', 'membahayakan hewan laut', 'karena kalimat-kalimat lainnya', 'menjelaskan akibat', 'dan cara mengatasinya.'],
+  w: '<b>Jawaban inti:</b> sampah plastik di laut membahayakan hewan laut. <b>Alasan:</b> kalimat-kalimat lain menjelaskan akibatnya dan cara mengatasinya.' },
+{ id: '1l2', bab: 1, comp: 'b1-susun', t: 'susun', p: 'banksampah', q: 'Apa ide pokok paragraf pertama teks tersebut? Jelaskan alasanmu! Susunlah potongan kalimat menjadi jawaban yang benar.',
+  tiles: ['Ide pokoknya adalah', 'sampah rumah tangga', 'menjadi masalah yang besar', 'karena kalimat-kalimat lainnya', 'menjelaskan akibat', 'sampah yang dibuang sembarangan.'],
+  w: '<b>Jawaban inti:</b> sampah rumah tangga menjadi masalah yang besar. <b>Alasan:</b> kalimat lain menjelaskan akibatnya (selokan tersumbat, bau, sarang nyamuk).' },
+{ id: '1m', bab: 1, comp: 'b1-tulis', t: 'tulis', p: 'sepeda', q: 'Apa ide pokok paragraf tersebut? Jelaskan alasanmu! Tulislah jawabanmu sendiri.',
+  frame: 'Ide pokoknya adalah …, karena kalimat-kalimat lainnya menjelaskan …',
+  checks: [{ lab: 'Jawaban inti (ide pokok)', all: [['sepeda', 'bersepeda'], ['manfaat', 'bermanfaat', 'baik']], tip: 'Ide pokoknya ada di kalimat pertama: bersepeda ke sekolah memiliki banyak manfaat.' },
+           { lab: 'Alasan', all: [['karena'], ['kalimat', 'menjelaskan', 'sehat', 'hemat', 'udara']], tip: 'Tambahkan alasan dengan kata “karena”, misalnya “karena kalimat lainnya menjelaskan manfaatnya.”' }],
+  model: 'Ide pokoknya adalah bersepeda ke sekolah memiliki banyak manfaat, karena kalimat-kalimat lainnya menjelaskan manfaatnya, yaitu tubuh sehat, uang hemat, dan udara tidak tercemar.',
+  w: 'Ide pokok = inti paragraf. Alasan = kalimat lain yang menjelaskannya.' },
+{ id: '1m2', bab: 1, comp: 'b1-tulis', t: 'tulis', p: 'membaca', q: 'Apa ide pokok paragraf tersebut? Jelaskan alasanmu! Tulislah jawabanmu sendiri.',
+  frame: 'Ide pokoknya adalah …, karena kalimat-kalimat lainnya menjelaskan …',
+  checks: [{ lab: 'Jawaban inti (ide pokok)', all: [['membaca', 'baca'], ['kebaikan', 'manfaat', 'baik']], tip: 'Ide pokoknya: membaca buku setiap hari membawa banyak kebaikan.' },
+           { lab: 'Alasan', all: [['karena'], ['kalimat', 'menjelaskan', 'pengetahuan', 'kosakata', 'berpikir']], tip: 'Tambahkan alasan dengan kata “karena”, misalnya “karena kalimat lainnya menjelaskan kebaikannya.”' }],
+  model: 'Ide pokoknya adalah membaca buku setiap hari membawa banyak kebaikan, karena kalimat-kalimat lainnya menjelaskan kebaikannya, yaitu pengetahuan bertambah, kosakata bertambah, dan terlatih berpikir.',
+  w: 'Ide pokok = inti paragraf. Alasan = kalimat lain yang menjelaskannya.' },
+
+// ======================= BAB 2 =======================
+{ id: '2a', bab: 2, comp: 'b2-ungkapan', t: 'pg', q: 'Perhatikan kalimat berikut!<div class="kutip">Sejak kecil, Rina adalah <i>bunga desa</i> di kampungnya.</div>Makna ungkapan yang bercetak miring adalah ....',
+  o: ['gadis tercantik di desa', 'bunga yang tumbuh di desa', 'gadis yang paling rajin', 'tanaman hias milik desa'],
+  w: '<i>Bunga desa</i> berarti gadis yang paling cantik di desanya. Maknanya bukan bunga sungguhan.' },
+{ id: '2a2', bab: 2, comp: 'b2-ungkapan', t: 'pg', q: 'Perhatikan kalimat berikut!<div class="kutip">Adik adalah <i>buah hati</i> ayah dan ibu.</div>Makna ungkapan yang bercetak miring adalah ....',
+  o: ['anak yang sangat disayangi', 'buah yang paling manis', 'anak yang paling nakal', 'makanan kesukaan seluruh keluarga'],
+  w: '<i>Buah hati</i> berarti anak yang sangat disayangi.' },
+{ id: '2b', bab: 2, comp: 'b2-amanat', t: 'pg', p: 'toba', q: 'Amanat yang terkandung dalam legenda tersebut adalah ....',
+  o: ['Kita harus menepati janji.', 'Kita boleh marah kepada anak.', 'Kita harus rajin memancing ikan.', 'Kita sebaiknya tinggal di dekat danau.'],
+  w: 'Toba melanggar janjinya sehingga terjadi bencana. Amanatnya: tepatilah janji.' },
+{ id: '2b2', bab: 2, comp: 'b2-amanat', t: 'pg', p: 'batu', q: 'Amanat yang terkandung dalam legenda tersebut adalah ....',
+  o: ['Kita harus menghormati orang tua.', 'Kita boleh malu pada orang tua yang miskin.', 'Kita harus selalu pergi ke pasar bersama.', 'Kita sebaiknya berpakaian bagus setiap hari.'],
+  w: 'Gadis itu durhaka karena malu mengakui ibunya, lalu dihukum. Amanatnya: hormatilah orang tua.' },
+{ id: '2c', bab: 2, comp: 'b2-mitos', t: 'pg', p: 'toba', q: 'Mitos adalah hal yang belum terbukti kebenarannya, tetapi dipercaya masyarakat. Mitos dalam legenda tersebut adalah ....',
+  o: ['Seekor ikan berubah menjadi perempuan.', 'Toba bekerja sebagai seorang petani di desa.', 'Toba dan istrinya mempunyai anak.', 'Hujan deras dapat turun di Sumatera.'],
+  w: 'Ikan berubah menjadi manusia tidak dapat dibuktikan. Itu mitos. Pilihan lain adalah peristiwa biasa.' },
+{ id: '2c2', bab: 2, comp: 'b2-mitos', t: 'pg', p: 'batu', q: 'Mitos yang terdapat dalam legenda tersebut adalah ....',
+  o: ['Tubuh gadis itu berubah menjadi batu.', 'Gadis itu tinggal bersama ibunya.', 'Mereka pergi bersama ke pasar.', 'Ibu gadis itu hidup dalam kemiskinan.'],
+  w: 'Manusia berubah menjadi batu tidak dapat dibuktikan. Itu mitos.' },
+{ id: '2d', bab: 2, comp: 'b2-fakta', t: 'pg', p: 'toba', q: 'Fakta atau informasi yang dapat dibuktikan dalam legenda tersebut adalah ....',
+  o: ['Danau Toba terletak di Sumatera Utara.', 'Ikan besar itu dapat berubah wujud menjadi manusia.', 'Danau terbentuk karena Toba marah.', 'Air memancar karena janji dilanggar.'],
+  w: 'Danau Toba benar-benar ada di Sumatera Utara, jadi bisa dibuktikan. Pilihan lain hanya ada dalam cerita.' },
+{ id: '2d2', bab: 2, comp: 'b2-fakta', t: 'pg', p: 'batu', q: 'Fakta dalam legenda tersebut adalah ....',
+  o: ['Kalimantan Barat adalah daerah di Indonesia.', 'Air mata batu itu terus mengalir.', 'Doa sang ibu dapat mengubah anaknya menjadi sebuah batu.', 'Batu itu dapat menangis seperti manusia.'],
+  w: 'Kalimantan Barat adalah provinsi yang benar-benar ada. Pilihan lain tidak dapat dibuktikan.' },
+{ id: '2e', bab: 2, comp: 'b2-simile', t: 'pg', p: 'doni', q: 'Kalimat yang mengandung majas simile pada teks tersebut adalah ....',
+  o: ['Jantungnya berdebar seperti genderang perang.', 'Ia menarik napas panjang.', 'Pelatih adalah kompas bagi Doni.', 'Penonton di tepi lapangan bersorak dengan sangat gembira.'],
+  w: 'Simile memakai kata pembanding <b>seperti</b>. “Pelatih adalah kompas” memang majas, tetapi metafora.' },
+{ id: '2e2', bab: 2, comp: 'b2-simile', t: 'pg', q: 'Kalimat yang mengandung majas simile adalah ....',
+  o: ['Larinya cepat bagaikan kilat.', 'Ayah membaca koran di teras.', 'Ibu adalah pelita keluarga.', 'Kami bermain bola di lapangan.'],
+  w: 'Ada kata pembanding <b>bagaikan</b>. “Ibu adalah pelita keluarga” adalah metafora.' },
+{ id: '2f', bab: 2, comp: 'b2-metafora', t: 'pg', p: 'doni', q: 'Kalimat yang mengandung majas metafora pada teks tersebut adalah ....',
+  o: ['Pelatih adalah kompas bagi Doni.', 'Doni bersiap mengikuti lomba lari.', 'Jantungnya berdebar seperti genderang perang.', 'Penonton di tepi lapangan bersorak dengan sangat gembira.'],
+  w: 'Metafora membandingkan langsung tanpa kata pembanding: pelatih dibandingkan dengan kompas (penunjuk arah).' },
+{ id: '2f2', bab: 2, comp: 'b2-metafora', t: 'pg', q: 'Kalimat yang mengandung majas metafora adalah ....',
+  o: ['Dika adalah bintang kelas kami.', 'Suaranya merdu seperti burung.', 'Rambutnya hitam bagaikan arang.', 'Kakak menyapu halaman rumah.'],
+  w: '“Bintang kelas” dibandingkan langsung, tanpa seperti/bagaikan. Itulah metafora.' },
+{ id: '2g', bab: 2, comp: 'b2-makna', t: 'pg', q: 'Perhatikan kalimat berikut!<div class="kutip">Sekolah adalah rumah kedua bagi para murid.</div>Makna metafora <i>rumah kedua</i> pada kalimat tersebut adalah ....',
+  o: ['tempat yang nyaman seperti rumah', 'rumah yang dibangun dua kali', 'tempat tinggal murid pada malam hari', 'bangunan sekolah yang bertingkat dua'],
+  w: 'Sekolah disebut <i>rumah kedua</i> karena murid merasa nyaman dan lama berada di sana, seperti di rumah sendiri.' },
+{ id: '2g2', bab: 2, comp: 'b2-makna', t: 'pg', q: 'Perhatikan kalimat berikut!<div class="kutip">Ayah adalah pelita dalam keluarga kami.</div>Makna kata <i>pelita</i> pada kalimat tersebut adalah ....',
+  o: ['penerang dan penuntun', 'lampu minyak di rumah', 'orang yang suka marah', 'orang yang paling kaya'],
+  w: 'Pelita = lampu yang menerangi. Dalam metafora ini, ayah menjadi penerang dan penuntun keluarga.' },
+{ id: '2h', bab: 2, comp: 'b2-kelompok', t: 'pg', q: 'Perhatikan kalimat-kalimat berikut!<div class="kutip">(1) Matanya bersinar bagaikan bintang.<br>(2) Guru adalah lentera bagi murid.<br>(3) Hatinya keras seperti batu.<br>(4) Buku adalah jendela dunia.</div>Pengelompokan majas yang tepat adalah ....',
+  o: ['metafora: (2) dan (4); simile: (1) dan (3)', 'metafora: (1) dan (3); simile: (2) dan (4)', 'metafora: (1) dan (2); simile: (3) dan (4)', 'metafora: (3) dan (4); simile: (1) dan (2)'],
+  w: '(1) memakai <b>bagaikan</b> dan (3) memakai <b>seperti</b>, jadi simile. (2) dan (4) membandingkan langsung, jadi metafora.' },
+{ id: '2h2', bab: 2, comp: 'b2-kelompok', t: 'pg', q: 'Perhatikan kalimat-kalimat berikut!<div class="kutip">(1) Kamar adik adalah kapal pecah.<br>(2) Suaranya lembut bagaikan sutra.<br>(3) Wajahnya bulat seperti bulan.<br>(4) Ayah adalah raja di rumah.</div>Pengelompokan majas yang tepat adalah ....',
+  o: ['metafora: (1) dan (4); simile: (2) dan (3)', 'metafora: (2) dan (3); simile: (1) dan (4)', 'metafora: (1) dan (2); simile: (3) dan (4)', 'metafora: (3) dan (4); simile: (1) dan (2)'],
+  w: 'Kalimat dengan <b>bagaikan/seperti</b> = simile, yaitu (2) dan (3). Yang langsung = metafora, yaitu (1) dan (4).' },
+{ id: '2i', bab: 2, comp: 'b2-narasi', t: 'pgk', q: 'Dua ciri legenda adalah ....',
+  o: ['menceritakan asal-usul suatu tempat', 'mengandung unsur mitos', 'selalu berisi data angka dan tabel', 'ditulis oleh pengarang yang dikenal'],
+  w: 'Legenda menceritakan asal-usul tempat atau benda dan biasanya mengandung mitos. Pengarangnya tidak diketahui.' },
+{ id: '2i2', bab: 2, comp: 'b2-narasi', t: 'pgk', q: 'Dua pernyataan yang tepat tentang teks narasi sejarah adalah ....',
+  o: ['menceritakan peristiwa nyata masa lalu', 'disusun berdasarkan urutan waktu', 'berisi kisah khayalan tokoh hewan yang lucu', 'selalu berbentuk puisi berirama'],
+  w: 'Narasi sejarah menceritakan peristiwa nyata secara urut waktu, lengkap dengan tokoh, waktu, dan tempat.' },
+{ id: '2j', bab: 2, comp: 'b2-bs-fakta', t: 'bs', q: 'Legenda dapat memuat nama tempat yang benar-benar ada.', a: 'B',
+  w: 'Benar. Misalnya Danau Toba di Sumatera Utara. Nama tempat itu adalah fakta.' },
+{ id: '2j2', bab: 2, comp: 'b2-bs-fakta', t: 'bs', q: 'Mitos dalam legenda sudah terbukti kebenarannya secara ilmiah.', a: 'S',
+  w: 'Salah. Mitos belum terbukti kebenarannya, tetapi dipercaya masyarakat.' },
+{ id: '2k', bab: 2, comp: 'b2-bs-amanat', t: 'bs', q: 'Amanat adalah pesan yang ingin disampaikan melalui cerita.', a: 'B', w: 'Benar. Amanat = pesan dari cerita.' },
+{ id: '2k2', bab: 2, comp: 'b2-bs-amanat', t: 'bs', q: 'Sikap tokoh yang buruk dalam cerita sebaiknya kita tiru.', a: 'S', w: 'Salah. Sikap buruk dihindari, sikap baik ditiru. Dari situlah kita menemukan amanat.' },
+{ id: '2l', bab: 2, comp: 'b2-bs-metafora', t: 'bs', q: 'Majas simile memakai kata pembanding seperti, bagaikan, atau laksana.', a: 'B', w: 'Benar. Itulah ciri simile.' },
+{ id: '2l2', bab: 2, comp: 'b2-bs-metafora', t: 'bs', q: 'Kalimat “Buku adalah jendela dunia” berarti buku dapat dipasang sebagai jendela rumah.', a: 'S',
+  w: 'Salah. Metafora bermakna kias: buku membuka wawasan kita tentang dunia.' },
+{ id: '2m', bab: 2, comp: 'b2-susun', t: 'susun', q: '“Kakek adalah perpustakaan berjalan bagi keluarga kami.” Jelaskan makna metafora <i>perpustakaan berjalan</i>! Susunlah potongan kalimat menjadi jawaban yang benar.',
+  tiles: ['Perpustakaan berjalan berarti', 'kakek mengetahui banyak hal', 'dan suka berbagi cerita,', 'karena perpustakaan adalah tempat', 'yang menyimpan banyak buku', 'dan ilmu.'],
+  w: '<b>Makna:</b> kakek mengetahui banyak hal. <b>Alasan:</b> perpustakaan menyimpan banyak buku dan ilmu.' },
+{ id: '2m2', bab: 2, comp: 'b2-susun', t: 'susun', q: '“Ibu adalah matahari di rumah kami.” Jelaskan makna metafora <i>matahari</i>! Susunlah potongan kalimat menjadi jawaban yang benar.',
+  tiles: ['Matahari berarti', 'ibu memberi semangat', 'dan kehangatan bagi keluarga,', 'karena matahari memberi', 'cahaya dan kehangatan', 'bagi bumi.'],
+  w: '<b>Makna:</b> ibu memberi semangat dan kehangatan. <b>Alasan:</b> matahari memberi cahaya dan kehangatan.' },
+{ id: '2n', bab: 2, comp: 'b2-tulis', t: 'tulis', q: '“Kakak adalah jam weker di rumah kami.” Jelaskan makna metafora <i>jam weker</i> pada kalimat tersebut! Tulislah jawabanmu sendiri.',
+  frame: 'Jam weker berarti kakak …, karena jam weker …',
+  checks: [{ lab: 'Makna (jawaban inti)', all: [['bangun', 'membangunkan', 'dibangunkan']], tip: 'Apa tugas jam weker? Membangunkan orang. Jadi, kakak selalu membangunkan kami.' },
+           { lab: 'Alasan', all: [['karena'], ['jam', 'weker', 'berbunyi', 'bunyi', 'alarm']], tip: 'Beri alasan dengan “karena”, misalnya “karena jam weker berbunyi untuk membangunkan orang.”' }],
+  model: 'Jam weker berarti kakak selalu membangunkan kami setiap pagi, karena jam weker berbunyi untuk membangunkan orang yang tidur.',
+  w: 'Pola jawaban: makna + karena + sifat benda pembandingnya.' },
+{ id: '2n2', bab: 2, comp: 'b2-tulis', t: 'tulis', q: '“Pak Lurah adalah nakhoda di desa kami.” Jelaskan makna metafora <i>nakhoda</i> pada kalimat tersebut! Tulislah jawabanmu sendiri.',
+  frame: 'Nakhoda berarti Pak Lurah …, karena nakhoda …',
+  checks: [{ lab: 'Makna (jawaban inti)', all: [['memimpin', 'pemimpin', 'mengarahkan', 'mengatur']], tip: 'Nakhoda memimpin kapal. Jadi, Pak Lurah memimpin desa.' },
+           { lab: 'Alasan', all: [['karena'], ['nakhoda', 'kapal', 'kemudi', 'mengemudikan']], tip: 'Beri alasan dengan “karena”, misalnya “karena nakhoda adalah pemimpin kapal.”' }],
+  model: 'Nakhoda berarti Pak Lurah memimpin dan mengarahkan warga desa, karena nakhoda adalah orang yang memimpin sebuah kapal.',
+  w: 'Pola jawaban: makna + karena + sifat benda pembandingnya.' },
+
+// ======================= BAB 3 =======================
+{ id: '3a', bab: 3, comp: 'b3-ciri-efektif', t: 'pg', q: 'Kalimat “Nenek dia menyiram bunga di taman.” tidak efektif karena ....',
+  o: ['ada kata yang berlebihan', 'tidak memiliki predikat kalimat', 'memakai kata pembanding', 'terlalu pendek'],
+  w: '“Nenek” dan “dia” menunjuk orang yang sama. Kata “dia” berlebihan. Kalimat yang benar: “Nenek menyiram bunga di taman.”' },
+{ id: '3a2', bab: 3, comp: 'b3-ciri-efektif', t: 'pg', q: 'Kalimat yang tidak efektif karena tidak memiliki subjek adalah ....',
+  o: ['Di kelas sedang belajar matematika.', 'Kami belajar matematika di kelas enam.', 'Guru menjelaskan materi pecahan.', 'Adik menulis cerita di buku tulis.'],
+  w: 'Siapa yang belajar? Tidak disebutkan. Kalimat itu tidak punya subjek. Perbaikannya: “Kami belajar matematika di kelas.”' },
+{ id: '3b', bab: 3, comp: 'b3-simpulan', t: 'pg', p: 'petir', q: 'Simpulan teks tersebut adalah ....',
+  o: ['Petir adalah loncatan listrik yang menghasilkan kilat dan guntur.', 'Petir hanya terjadi ketika langit cerah tanpa awan.', 'Guntur selalu terdengar lebih dahulu daripada kilat.', 'Kilat berasal dari cahaya matahari yang dipantulkan oleh awan hujan.'],
+  w: 'Simpulan ada di paragraf terakhir: petir merupakan loncatan listrik di awan yang menghasilkan kilat dan guntur.' },
+{ id: '3b2', bab: 3, comp: 'b3-simpulan', t: 'pg', p: 'embun', q: 'Simpulan teks tersebut adalah ....',
+  o: ['Embun berasal dari uap air yang menjadi titik air.', 'Embun hanya muncul setelah hujan yang sangat deras.', 'Embun keluar dari dalam batang dan daun tumbuhan.', 'Embun terbentuk ketika siang hari panas dan terik.'],
+  w: 'Paragraf terakhir menyimpulkan: embun adalah hasil perubahan uap air menjadi titik air pada permukaan yang dingin.' },
+{ id: '3c', bab: 3, comp: 'b3-idepokok', t: 'pg', p: 'petir', q: 'Ide pokok paragraf kedua pada teks tersebut adalah ....',
+  o: ['proses terjadinya kilat', 'suara guntur yang keras', 'bahaya petir bagi manusia', 'warna awan saat hujan'],
+  w: 'Paragraf kedua menjelaskan bagaimana muatan listrik muncul hingga terlihat sebagai kilat.' },
+{ id: '3c2', bab: 3, comp: 'b3-idepokok', t: 'pg', p: 'embun', q: 'Ide pokok paragraf kedua pada teks tersebut adalah ....',
+  o: ['proses terbentuknya embun', 'tempat embun biasa terlihat', 'waktu embun menguap kembali', 'manfaat embun bagi tanaman'],
+  w: 'Paragraf kedua menjelaskan bagaimana uap air berubah menjadi titik air. Itulah proses terbentuknya embun.' },
+{ id: '3d', bab: 3, comp: 'b3-struktur', t: 'pg', p: 'petir', q: 'Paragraf terakhir teks tersebut merupakan bagian ....',
+  o: ['simpulan', 'pernyataan umum', 'deretan penjelas', 'orientasi cerita'],
+  w: 'Paragraf terakhir diawali kata “Jadi” dan merangkum isi teks. Itu bagian <b>simpulan</b>.' },
+{ id: '3d2', bab: 3, comp: 'b3-struktur', t: 'pg', p: 'embun', q: 'Paragraf kedua dan ketiga teks tersebut menjelaskan proses dan waktu terbentuknya embun. Bagian itu disebut ....',
+  o: ['deretan penjelas', 'pernyataan umum teks', 'simpulan', 'orientasi'],
+  w: 'Bagian yang menjelaskan proses, sebab, dan akibat disebut <b>deretan penjelas</b>.' },
+{ id: '3e', bab: 3, comp: 'b3-info', t: 'pg', p: 'petir', q: 'Informasi yang sesuai dengan isi teks tersebut adalah ....',
+  o: ['Cahaya bergerak lebih cepat daripada bunyi.', 'Petir terjadi di dalam awan yang kecil dan rendah.', 'Guntur muncul karena udara tiba-tiba menjadi dingin.', 'Butiran es di awan tidak pernah saling bergesekan.'],
+  w: 'Paragraf ketiga: kita melihat kilat lebih dahulu karena cahaya bergerak jauh lebih cepat daripada bunyi.' },
+{ id: '3e2', bab: 3, comp: 'b3-info', t: 'pg', p: 'embun', q: 'Informasi yang sesuai dengan isi teks tersebut adalah ....',
+  o: ['Embun dapat muncul walaupun tidak turun hujan.', 'Embun hanya muncul setelah hujan turun deras.', 'Embun mudah terbentuk pada malam yang berangin.', 'Embun tidak pernah menguap setelah matahari terbit.'],
+  w: 'Paragraf pertama: embun dapat muncul walaupun malam sebelumnya tidak turun hujan.' },
+{ id: '3f', bab: 3, comp: 'b3-tidakbaku', t: 'pg', q: 'Kata tidak baku dalam kalimat “Dokter menjelaskan resiko makan permen terlalu banyak.” adalah ....',
+  o: ['resiko', 'menjelaskan', 'permen', 'terlalu banyak'], w: 'Bentuk bakunya <b>risiko</b>.' },
+{ id: '3f2', bab: 3, comp: 'b3-tidakbaku', t: 'pg', q: 'Kata tidak baku dalam kalimat “Ibu membeli obat batuk di apotik dekat rumah.” adalah ....',
+  o: ['apotik', 'membeli', 'obat batuk', 'rumah'], w: 'Bentuk bakunya <b>apotek</b>.' },
+{ id: '3g', bab: 3, comp: 'b3-efektif', t: 'pg', q: 'Kalimat yang efektif adalah ....',
+  o: ['Nenek menyiram bunga di taman.', 'Nenek dia menyiram bunga di taman.', 'Menyiram bunga di taman belakang.', 'Nenek menyiram bunga-bunga banyak sekali.'],
+  w: 'Lengkap (subjek “Nenek”, predikat “menyiram”) dan tidak ada kata berlebihan.' },
+{ id: '3g2', bab: 3, comp: 'b3-efektif', t: 'pg', q: 'Kalimat yang efektif adalah ....',
+  o: ['Kami menanam pohon di halaman sekolah.', 'Kami mereka menanam pohon di halaman.', 'Menanam pohon di halaman sekolah kami.', 'Pohon-pohon banyak sekali kami tanam semua.'],
+  w: 'Kalimat ini punya subjek (kami) dan predikat (menanam), serta hemat kata.' },
+{ id: '3h', bab: 3, comp: 'b3-perbaiki', t: 'pg', q: 'Perbaikan kalimat “Ayah dia sedang membaca koran di teras rumah.” yang tepat adalah ....',
+  o: ['Ayah sedang membaca koran di teras.', 'Ayah dia membaca koran di teras.', 'Sedang membaca koran di teras rumah.', 'Ayah dia sedang membaca koran-koran.'],
+  w: '“Ayah” dan “dia” menunjuk orang yang sama, jadi “dia” dibuang.' },
+{ id: '3h2', bab: 3, comp: 'b3-perbaiki', t: 'pg', q: 'Perbaikan kalimat “Para murid-murid sedang membersihkan ruang kelas.” yang tepat adalah ....',
+  o: ['Para murid sedang membersihkan ruang kelas.', 'Murid-murid para sedang membersihkan ruang kelas.', 'Sedang membersihkan ruang kelas para murid.', 'Para murid-murid itu sedang membersihkan kelas.'],
+  w: '“Para” sudah berarti banyak, jadi kata ulang “murid-murid” tidak perlu.' },
+{ id: '3i', bab: 3, comp: 'b3-pgk', t: 'pgk', q: 'Dua kata berikut yang penulisannya baku adalah ....',
+  o: ['risiko', 'apotek', 'resiko', 'apotik'], w: 'Bentuk baku: <b>risiko</b> dan <b>apotek</b>.' },
+{ id: '3i2', bab: 3, comp: 'b3-pgk', t: 'pgk', q: 'Dua kalimat yang termasuk kalimat efektif adalah ....',
+  o: ['Ibu memasak sayur di dapur.', 'Kakak membaca koran setiap pagi.', 'Ibu dia memasak sayur di dapur.', 'Kakak membaca koran-koran banyak sekali.'],
+  w: 'Dua kalimat pertama lengkap dan hemat kata. Yang lain memakai kata berlebihan (“dia”, “koran-koran banyak sekali”).' },
+{ id: '3j', bab: 3, comp: 'b3-bs-penjelas', t: 'bs', q: 'Ide pokok adalah inti dari sebuah paragraf.', a: 'B', w: 'Benar.' },
+{ id: '3j2', bab: 3, comp: 'b3-bs-penjelas', t: 'bs', q: 'Pernyataan umum berisi gambaran umum tentang topik teks.', a: 'B', w: 'Benar. Pernyataan umum ada di bagian awal teks eksplanasi.' },
+{ id: '3k', bab: 3, comp: 'b3-bs-fakta', t: 'bs', q: 'Teks eksplanasi ilmiah berisi cerita khayalan penulis.', a: 'S', w: 'Salah. Teks eksplanasi berisi fakta, bukan khayalan.' },
+{ id: '3k2', bab: 3, comp: 'b3-bs-fakta', t: 'bs', q: 'Teks “Bagaimana Petir Terjadi?” termasuk teks eksplanasi ilmiah.', a: 'B', w: 'Benar. Teks itu menjelaskan proses terjadinya peristiwa alam berdasarkan fakta.' },
+{ id: '3l', bab: 3, comp: 'b3-bs-struktur', t: 'bs', q: 'Simpulan teks eksplanasi biasanya terdapat di paragraf terakhir.', a: 'B', w: 'Benar. Simpulan menutup teks.' },
+{ id: '3l2', bab: 3, comp: 'b3-bs-struktur', t: 'bs', q: 'Pernyataan umum biasanya terletak di bagian akhir teks eksplanasi.', a: 'S', w: 'Salah. Pernyataan umum ada di awal, simpulan di akhir.' },
+{ id: '3m', bab: 3, comp: 'b3-susun', t: 'susun', q: 'Perbaikilah kalimat berikut agar menjadi kalimat efektif dengan kosakata baku!<div class="kutip">“Kakak dia sering mengikuti aktifitas olahraga di sekolah.”</div>Susunlah potongan kalimat yang benar.',
+  tiles: ['Kakak', 'sering mengikuti', 'aktivitas olahraga', 'di sekolah.'], extra: ['dia', 'aktifitas'],
+  w: 'Kata <b>dia</b> dibuang (berlebihan), lalu <b>aktifitas → aktivitas</b>.' },
+{ id: '3m2', bab: 3, comp: 'b3-susun', t: 'susun', q: 'Perbaikilah kalimat berikut agar menjadi kalimat efektif dengan kosakata baku!<div class="kutip">“Ayah dia membeli obat di apotik dekat rumah.”</div>Susunlah potongan kalimat yang benar.',
+  tiles: ['Ayah', 'membeli obat', 'di apotek', 'dekat rumah.'], extra: ['dia', 'apotik'],
+  w: 'Kata <b>dia</b> dibuang, lalu <b>apotik → apotek</b>.' },
+{ id: '3n', bab: 3, comp: 'b3-tulis', t: 'tulis', q: 'Perbaikilah kalimat berikut agar menjadi kalimat efektif dengan kosakata baku! Tulislah kalimat yang benar.<div class="kutip">“Adik dia senang menonton tayangan tentang tehnologi robot.”</div>',
+  frame: 'Tulis ulang kalimatnya: ganti kata tidak baku, buang kata berlebihan.',
+  checks: [{ lab: 'Kata baku', all: [['teknologi']], none: ['tehnologi'], tip: 'Ganti “tehnologi” menjadi “teknologi”.' },
+           { lab: 'Kata berlebihan dibuang', none: ['dia'], tip: '“Adik” dan “dia” orang yang sama. Buang “dia”.' },
+           { lab: 'Isi kalimat tetap', all: [['adik'], ['menonton'], ['robot']], tip: 'Jangan menghilangkan isi kalimat: adik, menonton, robot.' }],
+  model: 'Adik senang menonton tayangan tentang teknologi robot.',
+  w: 'Langkah: ganti kata tidak baku, buang kata berlebihan, isi kalimat tetap sama.' },
+{ id: '3n2', bab: 3, comp: 'b3-tulis', t: 'tulis', q: 'Perbaikilah kalimat berikut agar menjadi kalimat efektif dengan kosakata baku! Tulislah kalimat yang benar.<div class="kutip">“Para siswa mereka mengikuti aktifitas pramuka di sekolah.”</div>',
+  frame: 'Tulis ulang kalimatnya: ganti kata tidak baku, buang kata berlebihan.',
+  checks: [{ lab: 'Kata baku', all: [['aktivitas']], none: ['aktifitas'], tip: 'Ganti “aktifitas” menjadi “aktivitas”.' },
+           { lab: 'Kata berlebihan dibuang', none: ['mereka'], tip: '“Para siswa” dan “mereka” orang yang sama. Buang “mereka”.' },
+           { lab: 'Isi kalimat tetap', all: [['siswa'], ['mengikuti'], ['pramuka']], tip: 'Jangan menghilangkan isi kalimat: siswa, mengikuti, pramuka.' }],
+  model: 'Para siswa mengikuti aktivitas pramuka di sekolah.',
+  w: 'Langkah: ganti kata tidak baku, buang kata berlebihan, isi kalimat tetap sama.' },
+
+// ======================= BAB 4 =======================
+{ id: '4a', bab: 4, comp: 'b4-drh', t: 'pg', q: 'Informasi “SD Negeri Kebon Jeruk 11 Pagi, lulus tahun 2027” tepat ditulis pada bagian ... dalam daftar riwayat hidup.',
+  o: ['pendidikan', 'prestasi', 'keluarga', 'data pribadi'], w: 'Sekolah dan tahun lulus termasuk riwayat <b>pendidikan</b>.' },
+{ id: '4a2', bab: 4, comp: 'b4-drh', t: 'pg', q: 'Informasi “Tempat, tanggal lahir: Jakarta, 5 Mei 2014” tepat ditulis pada bagian ... dalam daftar riwayat hidup.',
+  o: ['data pribadi', 'riwayat pendidikan', 'prestasi', 'keluarga'], w: 'Tempat dan tanggal lahir termasuk <b>data pribadi</b>.' },
+{ id: '4b', bab: 4, comp: 'b4-konjungsi', t: 'pg', q: 'Kata penghubung yang tepat untuk kalimat “Rina mendapat nilai bagus .... ia rajin belajar.” adalah ....',
+  o: ['karena', 'meskipun', 'agar', 'tetapi'], w: 'Rajin belajar adalah <b>sebab</b> nilainya bagus, jadi memakai <b>karena</b>.' },
+{ id: '4b2', bab: 4, comp: 'b4-konjungsi', t: 'pg', q: 'Kata penghubung yang tepat untuk kalimat “Kami tetap bermain bola .... badan sudah lelah.” adalah ....',
+  o: ['meskipun', 'karena', 'agar', 'sehingga'], w: 'Ada pertentangan: sudah lelah, tetapi tetap bermain. Kata yang tepat: <b>meskipun</b>.' },
+{ id: '4c', bab: 4, comp: 'b4-lengkap', t: 'pg', p: 'ekskul', q: 'Ada isian yang masih kosong dan harus diisi Bagas, yaitu ....',
+  o: ['nomor telepon orang tua', 'pilihan ekstrakurikuler', 'alamat tempat tinggal', 'tanda tangan pendaftar'],
+  w: 'Nomor telepon orang tua masih kosong. Kode pendaftaran juga kosong, tetapi itu diisi pembina.' },
+{ id: '4c2', bab: 4, comp: 'b4-lengkap', t: 'pg', p: 'pinjam', q: 'Berdasarkan formulir tersebut, Raka harus mengembalikan buku paling lambat tanggal ....',
+  o: ['9 November 2026', '2 November 2026', '29 November 2026', '12 November 2026'], w: 'Lihat baris “Tanggal kembali”: 9 November 2026.' },
+{ id: '4d', bab: 4, comp: 'b4-tujuan', t: 'pg', p: 'ekskul', q: 'Formulir tersebut diisi Bagas untuk ....',
+  o: ['mendaftar ekstrakurikuler', 'meminjam buku pramuka', 'membayar iuran sekolah', 'mengikuti lomba menyanyi di sekolah'],
+  w: 'Lihat judulnya: “Formulir Pendaftaran Ekstrakurikuler”.' },
+{ id: '4d2', bab: 4, comp: 'b4-tujuan', t: 'pg', p: 'pinjam', q: 'Formulir tersebut diisi Raka untuk ....',
+  o: ['meminjam buku perpustakaan', 'mendaftar lomba membaca cerita', 'membeli buku di toko', 'mendaftar menjadi petugas'],
+  w: 'Judulnya “Formulir Peminjaman Buku Perpustakaan”.' },
+{ id: '4e', bab: 4, comp: 'b4-petugas', t: 'pg', p: 'ekskul', q: 'Bagian formulir yang diisi oleh pembina ekstrakurikuler adalah ....',
+  o: ['kode pendaftaran', 'nama lengkap', 'pilihan ekstrakurikuler', 'alamat'], w: 'Bagian bertanda *) diisi pembina, yaitu kode pendaftaran.' },
+{ id: '4e2', bab: 4, comp: 'b4-petugas', t: 'pg', p: 'pinjam', q: 'Bagian formulir yang diisi oleh petugas perpustakaan adalah ....',
+  o: ['paraf petugas', 'nama peminjam', 'judul buku', 'tanggal pinjam'], w: 'Bagian bertanda *) diisi petugas, yaitu paraf petugas.' },
+{ id: '4f', bab: 4, comp: 'b4-terbilang', t: 'pg', q: 'Penulisan jumlah uang Rp150.250,00 dengan huruf yang tepat adalah ....',
+  o: ['seratus lima puluh ribu dua ratus lima puluh rupiah', 'seratus lima belas ribu dua ratus lima puluh rupiah', 'seratus lima puluh ribu dua ratus lima belas rupiah', 'satu ratus lima puluh ribu dua ratus lima puluh rupiah'],
+  w: '150 ribu → seratus lima puluh ribu, lalu 250 → dua ratus lima puluh. Ingat: <b>seratus</b>, bukan “satu ratus”.' },
+{ id: '4f2', bab: 4, comp: 'b4-terbilang', t: 'pg', q: 'Penulisan jumlah uang Rp308.750,00 dengan huruf yang tepat adalah ....',
+  o: ['tiga ratus delapan ribu tujuh ratus lima puluh rupiah', 'tiga ratus delapan puluh ribu tujuh ratus lima puluh rupiah', 'tiga ratus delapan ribu tujuh puluh lima rupiah', 'tiga ratus ribu delapan ribu tujuh ratus lima puluh rupiah'],
+  w: '308 ribu → tiga ratus delapan ribu, lalu 750 → tujuh ratus lima puluh. Angka 0 di tengah tidak dibaca.' },
+{ id: '4g', bab: 4, comp: 'b4-kuitansi', t: 'pg', q: 'Orang yang menandatangani kuitansi adalah ....',
+  o: ['penerima uang', 'pembayar uang', 'saksi pembayaran', 'kepala sekolah'], w: 'Kuitansi ditandatangani oleh <b>penerima uang</b> sebagai tanda uang sudah ia terima.' },
+{ id: '4g2', bab: 4, comp: 'b4-kuitansi', t: 'pg', q: 'Pak Joko membayar iuran kebersihan kepada Bu Tini, bendahara RT. Bu Tini lalu memberikan selembar bukti bahwa uang sudah ia terima. Bukti itu disebut ....',
+  o: ['kuitansi', 'surat undangan', 'formulir pendaftaran', 'daftar riwayat hidup'], w: 'Bukti pembayaran atau penerimaan uang disebut <b>kuitansi</b>.' },
+{ id: '4h', bab: 4, comp: 'b4-eksposisi', t: 'pgk', q: 'Dua judul berikut yang sesuai untuk teks eksposisi adalah ....',
+  o: ['Pentingnya Menabung Sejak Dini', 'Cara Menjaga Kesehatan Gigi', 'Petualangan Si Kancil di Hutan', 'Liburan Seru ke Rumah Nenek'],
+  w: 'Judul eksposisi berisi topik informasi. Judul cerita berisi petualangan atau pengalaman.' },
+{ id: '4h2', bab: 4, comp: 'b4-eksposisi', t: 'pgk', q: 'Dua kalimat berikut yang cocok untuk teks eksposisi adalah ....',
+  o: ['Sayur dan buah mengandung banyak vitamin.', 'Olahraga teratur membuat jantung lebih sehat.', 'Kancil berkata, “Ayo kita menyeberang sungai!”', 'Pada suatu hari, seekor kelinci tersesat di hutan.'],
+  w: 'Eksposisi berisi informasi berupa fakta. Dialog dan kisah tokoh hewan adalah ciri cerita.' },
+{ id: '4i', bab: 4, comp: 'b4-bs-formulir', t: 'bs', q: 'Formulir pendaftaran lomba diisi oleh peserta lomba.', a: 'B', w: 'Benar. Peserta mengisi data dirinya untuk mendaftar.' },
+{ id: '4i2', bab: 4, comp: 'b4-bs-formulir', t: 'bs', q: 'Kuitansi ditandatangani oleh orang yang membayar.', a: 'S', w: 'Salah. Kuitansi ditandatangani oleh penerima uang.' },
+{ id: '4j', bab: 4, comp: 'b4-bs-drh', t: 'bs', q: 'Daftar riwayat hidup memuat data diri, pendidikan, dan prestasi seseorang.', a: 'B', w: 'Benar.' },
+{ id: '4j2', bab: 4, comp: 'b4-bs-drh', t: 'bs', q: 'Juara lomba ditulis pada bagian pendidikan dalam daftar riwayat hidup.', a: 'S', w: 'Salah. Juara lomba ditulis pada bagian prestasi.' },
+{ id: '4k', bab: 4, comp: 'b4-bs-perkiraan', t: 'bs', q: 'Perkiraan isi bacaan dapat dibuat dari judul dan gambar.', a: 'B', w: 'Benar. Judul dan gambar memberi petunjuk isi bacaan.' },
+{ id: '4k2', bab: 4, comp: 'b4-bs-perkiraan', t: 'bs', q: 'Setelah membaca, kita dapat mencocokkan perkiraan dengan isi bacaan.', a: 'B', w: 'Benar. Perkiraan bisa tepat, bisa juga berbeda dengan isi bacaan.' },
+{ id: '4l', bab: 4, comp: 'b4-kui', t: 'kui',
+  q: 'Pada Rabu, 18 November 2026, Pak Joko Santoso membayar iuran kebersihan sebesar Rp45.000,00 kepada Ibu Tini Rahayu, bendahara RT di Jakarta. Nomor kuitansinya 019. Bayangkan kamu adalah Bu Tini. Isilah kuitansi berikut dengan lengkap!',
+  k: { no: '019', dari: 'Pak Joko Santoso', sejumlah: 'empat puluh lima ribu rupiah', untuk: 'iuran kebersihan', rp: '45.000,00', tgl: 'Jakarta, 18 November 2026', nama: 'Tini Rahayu' },
+  w: '<b>No.</b> 019 · <b>Telah terima dari</b> Pak Joko Santoso (yang membayar) · <b>Uang sejumlah</b> empat puluh lima ribu rupiah · <b>Untuk pembayaran</b> iuran kebersihan · <b>Rp</b> 45.000,00 · <b>pojok kanan bawah:</b> Jakarta, 18 November 2026, tanda tangan, dan nama penerima (Tini Rahayu).' },
+{ id: '4l2', bab: 4, comp: 'b4-kui', t: 'kui',
+  q: 'Pada Kamis, 26 November 2026, {NAMA} membayar buku tabungan sekolah sebesar Rp35.500,00 kepada Ibu Rina, bendahara sekolah di Jakarta. Nomor kuitansinya 112. Bayangkan kamu adalah Bu Rina. Isilah kuitansi berikut dengan lengkap!',
+  k: { no: '112', dari: '{NAMA}', sejumlah: 'tiga puluh lima ribu lima ratus rupiah', untuk: 'buku tabungan sekolah', rp: '35.500,00', tgl: 'Jakarta, 26 November 2026', nama: 'Rina' },
+  w: '<b>Telah terima dari</b> diisi nama yang membayar, yaitu kamu. <b>Uang sejumlah</b> tiga puluh lima ribu lima ratus rupiah · <b>Rp</b> 35.500,00 · pojok kanan bawah: Jakarta, 26 November 2026, tanda tangan, dan nama penerima (Ibu Rina).' },
+];
+
+
+
+</script>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const STORE='siapSasBIndo_v1';
+let mem={profiles:[],cur:null};
+try{const s=localStorage.getItem(STORE);if(s)mem=JSON.parse(s)}catch(e){}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(mem))}catch(e){}}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+// nama panggilan: lewati Muhammad dan sejenisnya
+function panggil(n){const w=String(n).trim().split(/\s+/);const skip=/^(muhammad|muhamad|muhammmad|mohammad|mohamad|mochammad|mochamad|moch\.?|moh\.?|muh\.?|m\.?)$/i;
+  if(w.length>1&&skip.test(w[0]))return cap(w[1]);return cap(w[0]);}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1).toLowerCase()}
+function prof(){return mem.profiles.find(p=>p.id===mem.cur)}
+function nameForKui(){const p=prof();if(!p)return 'Rani';const w=p.nama.trim().split(/\s+/).map(cap);
+  if(w.length>1&&/^(muhammad|muhamad|mohammad|mohamad|mochammad|mochamad|moch\.?|moh\.?|muh\.?|m\.?)$/i.test(w[0]))w[0]='M.';return w.join(' ')}
+
+const COMPS={};ITEMS.forEach(it=>{(COMPS[it.comp]=COMPS[it.comp]||[]).push(it)});
+const compsOfBab=b=>Object.keys(COMPS).filter(c=>COMPS[c][0].bab===b);
+const TYPE_ORDER={pg:0,pgk:1,bs:2,susun:3,tulis:4,kui:4};
+const WRITE_RANK={pg:0,pgk:0,bs:0,susun:1,tulis:2,kui:2};
+
+const PUJI=['Mantap! 🎉','Tepat sekali! ⭐','Keren, kamu teliti! 👏','Benar! Otakmu lagi panas nih 🔥','Hebat! Lanjutkan! 🚀','Yes! Jawabanmu jitu 🎯'];
+const SEMANGAT=['Belum tepat, tidak apa-apa. Kita pahami dulu ya 💪','Hampir! Baca pembahasannya pelan-pelan 📖','Salah itu bagian dari belajar. Ayo coba lagi nanti 🌱'];
+
+// ================= HALAMAN =================
+function home(){
+  closeSheet();
+  const list=mem.profiles.map(p=>`<button class="chip" data-id="${p.id}">${esc(panggil(p.nama))} <small>${esc(p.kelas)}</small></button>`).join('');
+  app.innerHTML=`
+  <div class="hero"><div class="logo">📚✨</div><h1>Siap SAS<br>Bahasa Indonesia</h1>
+  <p><span class="tag">Kelas 6</span> &nbsp;SAS: Selasa, 1 Desember 2026</p></div>
+  ${mem.profiles.length?`<div class="card"><h3>Siapa yang belajar sekarang?</h3><p class="muted">Ketuk namamu. HP ini bisa dipakai bergantian.</p><div class="chips">${list}</div></div>`:''}
+  <div class="card"><h3>${mem.profiles.length?'Nama baru':'Tulis namamu dulu'}</h3>
+   <input type="text" id="nm" placeholder="Nama lengkap" maxlength="40" autocomplete="off">
+   <div class="seg" id="kls"><button data-k="6A">6A</button><button data-k="6B">6B</button></div>
+   <button class="btn acc" id="go" disabled>Mulai belajar ▶</button></div>
+  <footer>by Pak Awan · SDN Kebon Jeruk 11 Pagi</footer>`;
+  let kelas='';
+  const upd=()=>{$('#go').disabled=!($('#nm').value.trim().length>1&&kelas)};
+  $('#nm').oninput=upd;
+  app.querySelectorAll('#kls button').forEach(b=>b.onclick=()=>{kelas=b.dataset.k;app.querySelectorAll('#kls button').forEach(x=>x.classList.toggle('on',x===b));upd()});
+  $('#go').onclick=()=>{const nama=$('#nm').value.trim().replace(/\s+/g,' ');
+    let p=mem.profiles.find(x=>x.nama.toLowerCase()===nama.toLowerCase()&&x.kelas===kelas);
+    if(!p){p={id:'p'+Date.now(),nama,kelas,bab:{},sim:null,runs:{}};mem.profiles.push(p)}
+    mem.cur=p.id;save();peta();};
+  app.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{mem.cur=c.dataset.id;save();peta()});
+  window.scrollTo(0,0);
+}
+
+function babStat(p,b){const s=p.bab[b]||{};return s}
+function peta(){
+  closeSheet();
+  const p=prof();if(!p)return home();
+  const tuntasCount=BAB.filter(b=>babStat(p,b.id).tuntas).length;
+  const allDone=tuntasCount===4;
+  const nextBab=BAB.find(b=>!babStat(p,b.id).tuntas);
+  const cards=BAB.map(b=>{const s=babStat(p,b.id);const n=compsOfBab(b.id).length;const pct=s.tuntas?100:Math.round(100*(s.prog||0)/n);
+    const st=s.tuntas?`<span class="star">${'★'.repeat(s.stars||1)}${'☆'.repeat(3-(s.stars||1))}</span> Tuntas · nilai awal terbaik ${s.best}`:(s.prog?`Sedang dikerjakan`:`${n} soal · belum dimulai`);
+    return `<button class="card bab ${s.tuntas?'done':''}" data-b="${b.id}" style="width:100%;text-align:left"><div class="ik">${b.ikon}</div><div class="tx"><b>${b.nama} · ${b.judul}</b><br><small>${st}</small><div class="bar"><i style="width:${pct}%"></i></div></div></button>`}).join('');
+  const sim=p.sim||{};
+  app.innerHTML=`
+  <div class="top"><button class="x" id="out" aria-label="Ganti nama">👤</button><div style="flex:1"><b>Halo, ${esc(panggil(p.nama))}! 👋</b><br><span class="muted">Kelas ${esc(p.kelas)} · ${tuntasCount}/4 bab tuntas</span></div></div>
+  <div class="card"><b>Cara belajar</b>
+   <div class="alur" style="margin-top:8px"><div><b>📖</b>Baca kartu materi</div><div><b>✍️</b>Jawab soal, lalu tulis sendiri</div><div><b>🔁</b>Salah? Baca pembahasan, lalu coba soal kembarannya</div><div><b>🏆</b>Tuntas 100</div></div></div>
+  ${cards}
+  <button class="card bab ${sim.tuntas?'done':''}" id="simBtn" style="width:100%;text-align:left;border-color:${allDone?'var(--acc)':'var(--line)'}"><div class="ik">🎯</div><div class="tx"><b>Simulasi SAS · semua bab</b><br><small>${sim.tuntas?`Tuntas · nilai awal terbaik ${sim.best}`:'Semua bab digabung: PG, PG kompleks, benar/salah, lalu uraian'}</small></div></button>
+  <div class="next">👉 <b>Langkah berikutnya:</b> ${allDone?(sim.tuntas?'Kamu sudah siap SAS! Ulangi bab yang bintangnya masih sedikit supaya makin mantap.':'Kerjakan <b>Simulasi SAS</b> untuk latihan seperti ujian sungguhan.'):`Kerjakan <b>${nextBab.nama} · ${nextBab.judul}</b>. Boleh juga memilih bab lain dulu.`}</div>
+  <footer>by Pak Awan · SDN Kebon Jeruk 11 Pagi</footer>`;
+  app.querySelectorAll('[data-b]').forEach(c=>c.onclick=()=>materi(+c.dataset.b));
+  $('#simBtn').onclick=()=>startSession('sim');
+  $('#out').onclick=()=>{mem.cur=null;save();home()};
+  window.scrollTo(0,0);
+}
+
+const JURUS={1:'<b>Jurus cepat:</b> <b>S</b>inonim = <b>S</b>ama, <b>A</b>ntonim = <b>A</b>nti (lawan). Simpulan tidak pernah membawa informasi baru. Menjawab ide pokok: <b>“Ide pokoknya adalah …, karena kalimat-kalimat lainnya menjelaskan …”</b>.',
+ 2:'<b>Jurus cepat:</b> <b>S</b>imile = <b>S</b>eperti (sama-sama huruf S!). Tidak ada seperti/bagaikan/laksana? Berarti <b>metafora</b>. Menjelaskan makna metafora: <b>“… berarti …, karena …”</b>.',
+ 3:'<b>Jurus cepat:</b> Kalimat efektif itu “hemat”: buang kata kembar (<s>Nenek dia</s>) dan kata dobel (<s>banyak sekali … semua</s>). Ingat V di akti<b>v</b>itas, K di te<b>k</b>nologi, E di apot<b>e</b>k.',
+ 4:'<b>Jurus cepat:</b> Kuitansi = bukti bayar. “Telah terima dari” diisi <b>yang membayar</b>. Uang ditulis huruf per kelompok. Terakhir, cek <b>pojok kanan bawah</b>: tempat dan tanggal, <b>tanda tangan</b>, dan <b>nama penerima</b>. Jangan sampai kosong!'};
+function materi(b){
+  closeSheet();
+  const B=BAB.find(x=>x.id===b);
+  app.innerHTML=`<div class="top"><button class="x" id="back">←</button><b style="flex:1">${B.ikon} ${B.nama} · ${B.judul}</b></div>
+  <p class="muted">Baca kartu materi ini sebentar. Semua soal di bab ini berasal dari sini.</p>
+  ${B.materi.map(m=>`<div class="card mcard"><h3>${m[0]}</h3><p>${m[1]}</p></div>`).join('')}
+  <div class="jurus">${JURUS[b]}</div>
+  <button class="btn acc" id="mulai">Aku siap, mulai soal ▶</button>
+  <footer>by Pak Awan · SDN Kebon Jeruk 11 Pagi</footer>`;
+  $('#back').onclick=peta;$('#mulai').onclick=()=>startSession(b);
+  window.scrollTo(0,0);
+}
+
+// ================= SESI =================
+let S=null;
+function startSession(mode){
+  const p=prof();
+  let comps=mode==='sim'?Object.keys(COMPS):compsOfBab(mode);
+  const key=mode==='sim'?'sim':'b'+mode;
+  const run=(p.runs[key]||0);p.runs[key]=run+1;save();
+  if(mode==='sim'){comps=shuffle(comps).sort((a,b)=>TYPE_ORDER[COMPS[a][0].t]-TYPE_ORDER[COMPS[b][0].t]||COMPS[a][0].bab-COMPS[b][0].bab);}
+  else{comps=shuffle(comps).sort((a,b)=>WRITE_RANK[COMPS[a][0].t]-WRITE_RANK[COMPS[b][0].t]);}
+  // varian: putaran ganjil mulai dari soal kembaran
+  const queue=comps.map(c=>({comp:c,v:(run+(mode==='sim'?1:0))%COMPS[c].length}));
+  S={mode,key,queue,total:comps.length,done:new Set(),first:new Set(),tried:new Set(),openPassage:{}};
+  nextQ();
+}
+function nextQ(){
+  closeSheet();
+  if(!S.queue.length)return finish();
+  const cur=S.queue[0];const it=COMPS[cur.comp][cur.v];
+  S.cur={...cur,it};
+  renderQ(it);
+}
+function passageHTML(id){const P=PASSAGES[id];let h=`<h4>${P.title}</h4>`;
+  if(P.rows)h+=`<table>${P.rows.map(r=>`<tr><td>${r[0]}</td><td>: ${r[1]}</td></tr>`).join('')}</table>`;
+  if(P.form)h+=`<table>${P.form.map(r=>`<tr><td>${r[0]}</td><td>: ${r[1]}</td></tr>`).join('')}</table>`;
+  if(P.sign)h+=`<div class="sign">${P.sign.map(s=>`<div>${s[0]}<br><span style="display:inline-block;min-height:22px">${s[1]}</span><br>${s[2]}</div>`).join('')}</div>`;
+  if(P.note)h+=`<p class="muted" style="text-indent:0;margin-top:6px"><i>${P.note}</i></p>`;
+  if(P.paras)h+=P.paras.map(t=>`<p>${t}</p>`).join('');
+  return h;}
+function header(){const pct=Math.round(100*S.done.size/S.total);
+  return `<div class="top"><button class="x" id="quit" aria-label="Keluar">✕</button><div class="bar"><i style="width:${pct}%"></i></div><span class="cnt">${S.done.size}/${S.total}</span></div>`}
+function renderQ(it){
+  const L='ABCD';
+  let q=it.q.replace(/\{NAMA\}/g,esc(nameForKui()));
+  let body='';
+  if(it.p){const open=S.openPassage[it.p]!==false;
+    body+=`<button class="ptog" id="ptog">${open?'▾ Sembunyikan teks':'▸ Tampilkan teks bacaan'}</button><div class="passage" id="pass" style="${open?'':'display:none'}">${passageHTML(it.p)}</div>`;}
+  body+=`<div class="q">${q}</div>`;
+  if(it.t==='pg'||it.t==='pgk'){
+    const order=shuffle([0,1,2,3]);S.order=order;
+    if(it.t==='pgk')body+=`<p class="hint">Pilih <b>DUA</b> jawaban yang benar.</p>`;
+    body+=order.map((oi,k)=>`<button class="opt" data-k="${k}"><span class="l">${L[k]}</span><span>${it.o[oi]}</span></button>`).join('');
+  } else if(it.t==='bs'){
+    body+=`<p class="hint">Pernyataan ini benar atau salah?</p><div class="bsrow"><button data-v="B">✔ Benar</button><button data-v="S">✘ Salah</button></div>`;
+  } else if(it.t==='susun'){
+    const tiles=shuffle(it.tiles.concat(it.extra||[]).map((t,i)=>({t,i})));S.tiles=tiles;S.chosen=[];
+    body+=`<p class="hint">Ketuk potongan sesuai urutan. Ketuk lagi untuk mengembalikan.${it.extra?' Hati-hati, ada potongan yang salah!':''}</p><div class="slot" id="slot"></div><div class="pool" id="pool"></div>`;
+  } else if(it.t==='kui'){
+    body+=kuiHTML();
+  } else if(it.t==='tulis'){
+    body+=`<div class="tulis"><p class="hint">✍️ <b>Tulis sendiri</b>, seperti saat SAS. Pakai pola ini:</p><div class="frame">${it.frame}</div><textarea id="tx" placeholder="Ketik jawabanmu di sini…" spellcheck="false"></textarea></div>`;
+  }
+  body+=`<button class="btn" id="cek" disabled>Periksa jawaban</button>`;
+  app.innerHTML=header()+`<div class="pop">${body}</div>`;
+  $('#quit').onclick=askQuit;
+  if(it.p)$('#ptog').onclick=()=>{const p=$('#pass');const open=p.style.display==='none';p.style.display=open?'':'none';S.openPassage[it.p]=open;$('#ptog').textContent=open?'▾ Sembunyikan teks':'▸ Tampilkan teks bacaan'};
+  const cek=$('#cek');
+  if(it.t==='pg'||it.t==='pgk'){
+    S.sel=[];
+    app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(S.locked)return;const k=+b.dataset.k;
+      if(it.t==='pg'){S.sel=[k]}else{S.sel=S.sel.includes(k)?S.sel.filter(x=>x!==k):(S.sel.length<2?S.sel.concat(k):[S.sel[1],k])}
+      app.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',S.sel.includes(+x.dataset.k)));
+      cek.disabled=S.sel.length!==(it.t==='pg'?1:2)});
+  } else if(it.t==='bs'){
+    S.sel=null;app.querySelectorAll('.bsrow button').forEach(b=>b.onclick=()=>{if(S.locked)return;S.sel=b.dataset.v;app.querySelectorAll('.bsrow button').forEach(x=>x.classList.toggle('sel',x===b));cek.disabled=false});
+  } else if(it.t==='susun'){
+    drawTiles();
+  } else if(it.t==='tulis'){
+    $('#tx').oninput=()=>{cek.disabled=$('#tx').value.trim().split(/\s+/).length<3};
+  } else if(it.t==='kui'){
+    initPad();
+    const ins=[...app.querySelectorAll('.kui input')];ins.forEach(i=>i.oninput=()=>{cek.disabled=ins.some(x=>!x.value.trim())});
+  }
+  S.locked=false;
+  cek.onclick=check;
+  window.scrollTo(0,0);
+}
+function drawTiles(){
+  const slot=$('#slot'),pool=$('#pool');
+  slot.innerHTML=S.chosen.map(i=>`<button class="tile" data-i="${i}">${S.tiles.find(t=>t.i===i).t}</button>`).join('');
+  pool.innerHTML=S.tiles.filter(t=>!S.chosen.includes(t.i)).map(t=>`<button class="tile" data-i="${t.i}">${t.t}</button>`).join('');
+  slot.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{if(S.locked)return;S.chosen=S.chosen.filter(x=>x!==+b.dataset.i);drawTiles()});
+  pool.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{if(S.locked)return;S.chosen.push(+b.dataset.i);drawTiles()});
+  $('#cek').disabled=S.chosen.length===0;
+}
+function kuiHTML(){
+  const f=(id,lab,band)=>`<div class="kf ${band?'band':''}" id="f-${id}">${lab?`<label>${lab}</label>`:''}<input type="text" data-f="${id}" autocomplete="off" autocapitalize="off" spellcheck="false"${id==='tgl'?' placeholder="tempat, tanggal"':''}><span class="mk"></span></div>`;
+  return `<div class="kui"><h4>KUITANSI</h4>${f('no','No.')}${f('dari','Telah terima dari')}${f('sejumlah','Uang sejumlah',true)}${f('untuk','Untuk pembayaran')}
+   <div class="kfoot"><div class="rp">${f('rp','Rp.',true)}</div>
+    <div class="ttd">${f('tgl','')}<div>Penerima,</div>
+     <button class="pad" id="pad" type="button" aria-pressed="false"><span id="padh">👆 Ketuk di sini untuk tanda tangan</span><svg id="padsig" viewBox="0 0 200 60" style="display:none;position:absolute;inset:6px 10%;width:80%;height:calc(100% - 12px)"><path d="M10 42c12-30 22-30 18-6s10-28 20-20-6 26 4 18 14-24 22-14-8 20 2 16 18-22 26-12 4 14 16 8 20-18 30-10 8 10 22 4" fill="none" stroke="#23305e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+     <span class="padclr" id="padinfo"></span>
+     <div class="nmrow" id="f-nama">(<input type="text" data-f="nama" placeholder="nama penerima" autocomplete="off">)<span class="mk"></span></div></div></div></div>
+   <p class="hint">“Uang sejumlah” ditulis dengan <b>huruf</b>, “Rp.” dengan <b>angka</b>. Pojok kanan bawah: tempat dan tanggal, <b>tanda tangan</b> (ketuk kotaknya), lalu <b>nama penerima</b>.</p>`;
+}
+function initPad(){
+  const pad=$('#pad');if(!pad)return;S.signed=false;
+  pad.onclick=()=>{if(S.locked)return;S.signed=!S.signed;pad.setAttribute('aria-pressed',S.signed);
+    $('#padsig').style.display=S.signed?'':'none';$('#padh').style.display=S.signed?'none':'';
+    $('#padinfo').textContent=S.signed?'Sudah ditandatangani. Ketuk lagi untuk membatalkan.':''};
+}
+const norm=s=>String(s).toLowerCase().replace(/\{nama\}/g,nameForKui().toLowerCase()).replace(/[^a-z0-9]+/g,' ').trim();
+const digits=s=>String(s).replace(/\D/g,'');
+function kuiCheck(k){
+  const v={};app.querySelectorAll('.kui input').forEach(i=>v[i.dataset.f]=i.value);
+  const dari=norm(k.dari).replace(/^(ibu|bu|bapak|pak)\s+/,'');
+  const res={
+    no: digits(v.no).replace(/^0+/,'')===digits(k.no).replace(/^0+/,''),
+    dari: dari.split(' ').filter(w=>w.length>1).every(w=>norm(v.dari).split(' ').includes(w)),
+    sejumlah: norm(v.sejumlah)===norm(k.sejumlah),
+    untuk: norm(k.untuk).split(' ').filter(w=>w.length>4).every(w=>norm(v.untuk).includes(w)),
+    rp: [digits(k.rp),digits(k.rp).replace(/00$/,'')].includes(digits(v.rp)),
+    tgl: norm(k.tgl).split(' ').every(w=>norm(v.tgl).split(' ').includes(w)),
+    nama: norm(k.nama).replace(/^(ibu|bu|bapak|pak)\s+/,'').split(' ').filter(w=>w.length>1).every(w=>norm(v.nama).split(' ').includes(w)),
+    ttd: !!S.signed,
+  };
+  return {res,v};
+}
+function tulisCheck(it,val){
+  const n=' '+norm(val)+' ';
+  const has=w=>n.includes(' '+norm(w)+' ');
+  return it.checks.map(c=>({lab:c.lab,tip:c.tip,ok:(c.all||[]).every(g=>g.some(has))&&!(c.none||[]).some(has)}));
+}
+function check(){
+  if(S.locked)return;S.locked=true;
+  const it=S.cur.it;let ok=false;
+  if(it.t==='pg'){const chosen=S.order[S.sel[0]];ok=chosen===0;
+    app.querySelectorAll('.opt').forEach(b=>{const oi=S.order[+b.dataset.k];if(oi===0)b.classList.add('right');else if(+b.dataset.k===S.sel[0])b.classList.add('wrong')});}
+  else if(it.t==='pgk'){const ch=S.sel.map(k=>S.order[k]).sort();ok=ch[0]===0&&ch[1]===1;
+    app.querySelectorAll('.opt').forEach(b=>{const oi=S.order[+b.dataset.k];if(oi<2)b.classList.add('right');else if(S.sel.includes(+b.dataset.k))b.classList.add('wrong')});}
+  else if(it.t==='bs'){ok=S.sel===it.a;app.querySelectorAll('.bsrow button').forEach(b=>{if(b.dataset.v===it.a)b.classList.add('right');else if(b.dataset.v===S.sel)b.classList.add('wrong')})}
+  else if(it.t==='susun'){const want=it.tiles.map((_,i)=>i);ok=S.chosen.length===want.length&&S.chosen.every((x,i)=>x===i);$('#slot').classList.add(ok?'right':'wrong')}
+  else if(it.t==='tulis'){const r=tulisCheck(it,$('#tx').value);ok=r.every(x=>x.ok);S.tulisRes=r;$('#tx').readOnly=true;$('#tx').style.borderColor=ok?'var(--ok)':'var(--no)'}
+  else if(it.t==='kui'){const {res}=kuiCheck(it.k);ok=Object.values(res).every(Boolean);
+    Object.entries(res).forEach(([f,r])=>{if(f==='ttd'){$('#pad').classList.add(r?'ok':'no');if(!r){$('#padh').style.display='';$('#padh').textContent='✗ Tanda tangan belum ada!'}return}
+      const el=$('#f-'+f);el.classList.add(r?'ok':'no');el.querySelector('.mk').textContent=r?'✓':'✗';el.querySelector('.mk').style.color=r?'var(--ok)':'var(--no)'});
+    S.kuiMiss=res;}
+  const firstTime=!S.tried.has(S.cur.comp);S.tried.add(S.cur.comp);
+  S.queue.shift();
+  if(ok){S.done.add(S.cur.comp);if(firstTime)S.first.add(S.cur.comp);}
+  else{const nv=(S.cur.v+1)%COMPS[S.cur.comp].length;const pos=Math.min(S.queue.length,3);S.queue.splice(pos,0,{comp:S.cur.comp,v:nv});}
+  if(S.mode!=='sim'){const p=prof();const st=p.bab[S.mode]=p.bab[S.mode]||{};st.prog=Math.max(st.prog||0,S.done.size);save();}
+  if(!ok)$('#app .pop').classList.add('shake');
+  showSheet(ok,it);
+}
+function showSheet(ok,it){
+  const sh=$('#sheet');sh.classList.toggle('bad',!ok);
+  let w=it.w.replace(/\{NAMA\}/g,esc(nameForKui()));
+  let extra='';
+  if(it.t==='kui'&&!ok&&S.kuiMiss&&(!S.kuiMiss.ttd||!S.kuiMiss.nama))extra=`<div class="why" style="background:#fde8e8">⚠️ <b>Pojok kanan bawah sering terlewat!</b> Kuitansi tidak sah tanpa <b>tanda tangan penerima</b> dan <b>nama penerima</b> di bawahnya.</div>`;
+  if(it.t==='tulis'){extra=`<ul class="cklist">${S.tulisRes.map(c=>`<li class="${c.ok?'y':'n'}">${c.ok?'✓':'✗'} <b>${c.lab}</b>${c.ok?'':' · '+c.tip}</li>`).join('')}</ul><div class="model"><b>Contoh jawaban lengkap:</b><br>${it.model}</div>`+(ok?`<div class="twin">🌟 Pola jawabanmu sudah tepat. Pertahankan!</div>`:'');}
+  if(it.t==='susun'&&ok)extra=`<div class="twin">💡 Ingat pola jawaban ini. Sebentar lagi kamu akan mengetiknya sendiri.</div>`;
+  if(it.t==='susun'&&!ok)extra=`<div class="why"><b>Urutan yang benar:</b><br>${it.tiles.join(' ')}</div>`;
+  $('#sheetIn').innerHTML=`<h3>${ok?pick(PUJI):pick(SEMANGAT)}</h3><div class="why">${ok?'':'<b>Pembahasan:</b> '}${w}</div>${extra}${ok?'':'<div class="twin">🔁 Sebentar lagi muncul soal kembaran dengan kemampuan yang sama. Kamu pasti bisa!</div>'}<button class="btn ${ok?'':'acc'}" id="lanjut">Lanjut ▶</button>`;
+  sh.classList.add('show');$('#lanjut').onclick=nextQ;
+}
+function closeSheet(){$('#sheet').classList.remove('show')}
+function askQuit(){
+  $('#modalIn').innerHTML=`<h3>Berhenti dulu?</h3><p>Soal yang sudah tuntas tetap tercatat. Kamu bisa melanjutkan nanti dari awal sesi.</p><button class="btn" id="mq1">Lanjut belajar</button><button class="btn alt" id="mq2">Keluar ke peta</button>`;
+  $('#modal').classList.add('show');
+  $('#mq1').onclick=()=>$('#modal').classList.remove('show');
+  $('#mq2').onclick=()=>{$('#modal').classList.remove('show');S=null;peta()};
+}
+function finish(){
+  const p=prof();const nilai=Math.round(100*S.first.size/S.total);
+  const stars=nilai>=90?3:nilai>=70?2:1;
+  let next='';
+  if(S.mode==='sim'){const s=p.sim=p.sim||{};s.tuntas=true;s.best=Math.max(s.best||0,nilai);
+    next=nilai>=80?'Kamu siap menghadapi SAS! Malam sebelum ujian, baca lagi kartu materi dan “jurus cepat” tiap bab.':'Kerjakan ulang bab yang bintangnya masih sedikit, lalu coba Simulasi SAS sekali lagi.';}
+  else{const s=p.bab[S.mode]=p.bab[S.mode]||{};s.tuntas=true;s.prog=S.total;s.best=Math.max(s.best||0,nilai);s.stars=Math.max(s.stars||0,stars);
+    const nb=BAB.find(b=>!(p.bab[b.id]||{}).tuntas);
+    next=nb?`Lanjut ke <b>${nb.nama} · ${nb.judul}</b>.`:'Semua bab tuntas! Sekarang kerjakan <b>Simulasi SAS</b>.';}
+  save();
+  app.innerHTML=`<div class="hero"><div class="big">🏆</div><h1>Tuntas 100!</h1><p>${esc(panggil(p.nama))}, kamu sudah menguasai semua soal ${S.mode==='sim'?'Simulasi SAS':'bab ini'}.</p></div>
+  <div class="card" style="text-align:center"><div class="muted">Nilai percobaan pertama</div><div class="score">${nilai}</div>
+   <div class="star" style="font-size:30px">${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
+   <p class="muted">${nilai===100?'Sempurna! Semua benar sejak percobaan pertama.':nilai>=80?'Bagus sekali! Kerjakan ulang untuk mengejar 3 bintang.':'Kerjakan ulang supaya makin lancar. Soalnya akan berganti dengan soal kembaran.'}</p></div>
+  <div class="next">👉 <b>Langkah berikutnya:</b> ${next}</div>
+  <button class="btn acc" id="ulang">🔁 Kerjakan ulang</button><button class="btn alt" id="kpeta">Kembali ke peta</button>
+  <footer>by Pak Awan · SDN Kebon Jeruk 11 Pagi</footer>`;
+  const mode=S.mode;
+  $('#ulang').onclick=()=>startSession(mode);$('#kpeta').onclick=peta;
+  confetti();window.scrollTo(0,0);
+}
+function confetti(){const c=$('#conf');c.innerHTML='';const col=['#f08a24','#23305e','#1f9d63','#f3b51b','#d64545'];
+  for(let i=0;i<60;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'vw';e.style.background=pick(col);e.style.animationDelay=Math.random()*0.8+'s';e.style.animationDuration=(1.8+Math.random()*1.4)+'s';c.appendChild(e)}
+  setTimeout(()=>c.innerHTML='',3600);}
+
+if(prof())peta();else home();
+})();
+</script>
+</body>
+</html>
